@@ -1,18 +1,9 @@
 ﻿using System.Text.RegularExpressions;
+using AddressForKoreaAPI.Model;
 
-public sealed record ParsedKoreanAddress(
-    string RawInput,
-    string? Sido,
-    string? Sigungu,
-    string? RoadName,
-    bool IsUnderground,
-    int? BuildingMainNo,
-    int? BuildingSubNo,
-    string? DetailAddress,
-    string? ReferenceNote
-);
+namespace AddressForKoreaAPI.Manager;
 
-public static partial class KoreanAddressParser
+public sealed partial class KoreanAddressStandardizer : IKoreanAddressStandardizer
 {
     private static readonly Dictionary<string, string> SidoAliases = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -64,13 +55,22 @@ public static partial class KoreanAddressParser
         ["제주특별자치도"] = "제주특별자치도"
     };
 
-    public static ParsedKoreanAddress Parse(string rawAddress)
+    public ParsedAddress Parse(string rawAddress)
     {
         var working = (rawAddress ?? string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(working))
         {
-            return new ParsedKoreanAddress(
-                rawAddress ?? string.Empty, null, null, null, false, null, null, null, null);
+            return new ParsedAddress(
+                RawInput: rawAddress ?? string.Empty,
+                Sido: null,
+                Sigungu: null,
+                RoadName: null,
+                IsUnderground: false,
+                BuildingMainNo: null,
+                BuildingSubNo: null,
+                DetailAddress: null,
+                ReferenceNote: null,
+                FullAddress: string.Empty);
         }
 
         // 1. Capture trailing parenthetical reference note: e.g. "(역삼동, 강남파이낸스센터)"
@@ -140,7 +140,20 @@ public static partial class KoreanAddressParser
             }
         }
 
-        return new ParsedKoreanAddress(
+        var buildingNumber = mainNo is null
+            ? null
+            : $"{(isUnderground ? "지하" : string.Empty)}{mainNo}{(subNo is null ? string.Empty : $"-{subNo}")}";
+        var fullAddress = string.Join(' ', new[]
+        {
+            sido,
+            sigungu,
+            roadName,
+            buildingNumber,
+            detailAddress,
+            referenceNote is null ? null : $"({referenceNote})"
+        }.Where(part => !string.IsNullOrWhiteSpace(part)));
+
+        return new ParsedAddress(
             RawInput: rawAddress ?? string.Empty,
             Sido: sido,
             Sigungu: sigungu,
@@ -149,7 +162,8 @@ public static partial class KoreanAddressParser
             BuildingMainNo: mainNo,
             BuildingSubNo: subNo,
             DetailAddress: detailAddress,
-            ReferenceNote: referenceNote
+            ReferenceNote: referenceNote,
+            FullAddress: fullAddress
         );
     }
 

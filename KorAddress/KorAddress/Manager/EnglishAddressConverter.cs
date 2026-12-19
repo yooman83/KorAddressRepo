@@ -1,17 +1,9 @@
 using System.Text.RegularExpressions;
+using AddressForKoreaAPI.Model;
+using AddressForKoreaAPI.Model.Response;
 using Microsoft.Data.SqlClient;
 
-public sealed record StandardizedEnglishAddress(
-    string RoadAddrMgmtNo,
-    string Line1,
-    string Line2,
-    string Line3,
-    string PostalCode
-)
-{
-    public string[] Lines => [Line1, Line2, Line3];
-    public string SingleLine => $"{Line1}, {Line2}, {Line3}";
-}
+namespace AddressForKoreaAPI.Manager;
 
 public static partial class EnglishAddressConverter
 {
@@ -23,7 +15,7 @@ public static partial class EnglishAddressConverter
     /// and formats it into standardized English postal lines.
     /// </summary>
     public static StandardizedEnglishAddress? ToEnglishLines(
-        this ParsedKoreanAddress parsed,
+        this ParsedAddress parsed,
         string? connectionString = null)
     {
         if (string.IsNullOrWhiteSpace(parsed.RoadName) || parsed.BuildingMainNo is null)

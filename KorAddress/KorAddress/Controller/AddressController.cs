@@ -1,10 +1,15 @@
+using AddressForKoreaAPI.Manager;
+using AddressForKoreaAPI.Model.Request;
+using AddressForKoreaAPI.Model.Response;
 using Microsoft.AspNetCore.Mvc;
 
-namespace KoreanAddress.API.Controller;
+namespace AddressForKoreaAPI;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class AddressController(IConfiguration configuration) : ControllerBase
+public sealed class AddressController(
+    IConfiguration configuration,
+    IKoreanAddressStandardizer addressParser) : ControllerBase
 {
     private readonly string _connectionString =
         configuration.GetConnectionString("TestDB")
@@ -16,7 +21,7 @@ public sealed class AddressController(IConfiguration configuration) : Controller
 
     [HttpPost("convert")]
     public ActionResult<StandardizedEnglishAddress> ConvertPost([FromBody] ConvertAddressRequest? request)
-        => ConvertAddress(request?.Address);
+        => ConvertAddress(request?.RawAddress);
 
     private ActionResult<StandardizedEnglishAddress> ConvertAddress(string? address)
     {
@@ -25,7 +30,7 @@ public sealed class AddressController(IConfiguration configuration) : Controller
             return BadRequest(new { error = "Address is required." });
         }
 
-        var parsed = KoreanAddressParser.Parse(address);
+        var parsed = addressParser.Parse(address);
         var english = parsed.ToEnglishLines(_connectionString);
 
         if (english is null)
@@ -40,5 +45,3 @@ public sealed class AddressController(IConfiguration configuration) : Controller
         return Ok(english);
     }
 }
-
-public sealed record ConvertAddressRequest(string Address);
