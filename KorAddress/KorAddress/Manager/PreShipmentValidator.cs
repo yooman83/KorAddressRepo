@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using AddressForKoreaAPI.Helper;
 using AddressForKoreaAPI.Model;
 using AddressForKoreaAPI.Model.Enum;
@@ -10,19 +10,21 @@ namespace AddressForKoreaAPI.Manager;
 public sealed partial class PreShipmentValidator : IPreShipmentValidator
 {
     private readonly string _connectionString;
-    private readonly IKoreanAddressStandardizer _koreanStandardizer;
-    private readonly IEnglishAddressStandardizer _englishStandardizer;
+    private readonly IKoreanStandardAddressManager _koreanStandardizer;
+    private readonly IEnglishStandardAddressManager _englishStandardizer;
 
     public PreShipmentValidator(
         IConfiguration configuration,
-        IKoreanAddressStandardizer koreanStandardizer,
-        IEnglishAddressStandardizer englishStandardizer)
+        IKoreanStandardAddressManager koreanStandardizer,
+        IEnglishStandardAddressManager englishStandardizer)
     {
         _connectionString = configuration.GetConnectionString("TestDB")
-            ?? EnglishAddressConverter.DefaultConnectionString;
+            ?? Utils.DefaultConnectionString;
         _koreanStandardizer = koreanStandardizer;
         _englishStandardizer = englishStandardizer;
     }
+
+    #region Public Method
 
     public async Task<PreShipmentValidationResult> ValidateAsync(
         string? rawAddress,
@@ -76,6 +78,10 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
             issues,
             cancellationToken);
     }
+
+    #endregion
+
+    #region Private Method
 
     private async Task<PreShipmentValidationResult> ValidateKoreanAsync(
         string rawAddress,
@@ -365,4 +371,6 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
 
     [GeneratedRegex(@"^\d{5}$", RegexOptions.Compiled)]
     private static partial Regex FiveDigitPostalRegex();
+
+    #endregion
 }

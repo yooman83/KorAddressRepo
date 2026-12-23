@@ -1,10 +1,15 @@
 using System.Text.RegularExpressions;
+using AddressForKoreaAPI.Helper;
 using AddressForKoreaAPI.Model;
+using Microsoft.Data.SqlClient;
 
 namespace AddressForKoreaAPI.Manager;
 
-public sealed partial class EnglishAddressStandardizer : IEnglishAddressStandardizer
+public sealed partial class EnglishStandardAddressManager(IConfiguration? configuration = null) : IEnglishStandardAddressManager
 {
+    private readonly string _connectionString =
+        configuration?.GetConnectionString("TestDB")
+        ?? Utils.DefaultConnectionString;
     private static readonly Dictionary<string, string> SidoAliases = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Seoul"] = "Seoul",
@@ -44,12 +49,14 @@ public sealed partial class EnglishAddressStandardizer : IEnglishAddressStandard
         ["Jeju-do"] = "Jeju-do"
     };
 
-    public ParsedAddress Parse(string rawAddress)
+    #region Public Method
+
+    public StandardParsedAddress Parse(string rawAddress)
     {
         var working = (rawAddress ?? string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(working))
         {
-            return new ParsedAddress(
+            return new StandardParsedAddress(
                 rawAddress ?? string.Empty,
                 null,
                 null,
@@ -138,21 +145,17 @@ public sealed partial class EnglishAddressStandardizer : IEnglishAddressStandard
             }
         }
 
-        var buildingNumber = mainNo is null
-            ? null
-            : $"{(isUnderground ? "B" : string.Empty)}{mainNo}{(subNo is null ? string.Empty : $"-{subNo}")}";
-        var streetAddress = string.Join(' ', new[] { buildingNumber, roadNameEng }
-            .Where(part => !string.IsNullOrWhiteSpace(part)));
-        var fullAddress = string.Join(", ", new[]
-        {
+        var fullAddress = BuildFullAddress(
             detailAddress,
-            streetAddress,
+            roadNameEng,
+            isUnderground,
+            mainNo,
+            subNo,
             sigunguEng,
             sidoEng,
-            embeddedPostal
-        }.Where(part => !string.IsNullOrWhiteSpace(part)));
+            embeddedPostal);
 
-        return new ParsedAddress(
+        return new StandardParsedAddress(
             RawInput: rawAddress ?? string.Empty,
             Sido: sidoEng,
             Sigungu: sigunguEng,
@@ -167,6 +170,120 @@ public sealed partial class EnglishAddressStandardizer : IEnglishAddressStandard
             FullAddress: fullAddress);
     }
 
+    public StandardParsedAddress? ConvertToStandard(LegacyParsedAddress oldParsed)
+    {
+        if (string.IsNullOrWhiteSpace(oldParsed.LegalEmdName) || oldParsed.JibunMainNo is null)
+        {
+            return null;
+        }
+
+        const string sql = """
+            SELECT TOP (1)
+                SidoNameEng,
+                SigunguNameEng,
+                RoadNameEng,
+                UndergroundYn,
+                BuildingMainNo,
+                BuildingSubNo,
+                PostalCode
+            FROM dbo.EngAddress
+            WHERE LegalEmdNameEng = @LegalEmdName
+              AND MountainYn = @MountainYn
+              AND JibunMainNo = @JibunMainNo
+              AND JibunSubNo = @JibunSubNo
+              AND (@Sido IS NULL OR SidoNameEng = @Sido)
+              AND (@Sigungu IS NULL OR SigunguNameEng = @Sigungu)
+              AND (@LegalRiName IS NULL OR LegalRiNameEng = @LegalRiName)
+            ORDER BY RepJibunYn DESC;
+            """;
+
+        using var conn = new SqlConnection(_connectionString);
+        conn.Open();
+
+        using var cmd = new SqlCommand(sql, conn);
+        cmd.Parameters.AddWithValue("@LegalEmdName", oldParsed.LegalEmdName);
+        cmd.Parameters.AddWithValue("@MountainYn", oldParsed.IsMountain ? "1" : "0");
+        cmd.Parameters.AddWithValue("@JibunMainNo", oldParsed.JibunMainNo.Value);
+        cmd.Parameters.AddWithValue("@JibunSubNo", oldParsed.JibunSubNo ?? 0);
+        cmd.Parameters.AddWithValue("@Sido", (object?)oldParsed.Sido ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@Sigungu", (object?)oldParsed.Sigungu ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@LegalRiName", (object?)oldParsed.LegalRiName ?? DBNull.Value);
+
+        using var reader = cmd.ExecuteReader();
+        if (!reader.Read())
+        {
+            return null;
+        }
+
+        var sidoEng = reader.IsDBNull(0) ? null : reader.GetString(0).Trim();
+        var sigunguEng = reader.IsDBNull(1) ? null : reader.GetString(1).Trim();
+        var roadNameEng = reader.IsDBNull(2) ? null : reader.GetString(2).Trim();
+        var isUnderground = reader.GetString(3).Trim() == "1";
+        var mainNo = reader.GetInt32(4);
+        var subNo = reader.GetInt32(5);
+        var postalCode = reader.IsDBNull(6) ? oldParsed.PostalCode : reader.GetString(6).Trim();
+
+        var fullAddress = BuildFullAddress(
+            oldParsed.DetailAddress,
+            roadNameEng,
+            isUnderground,
+            mainNo,
+            subNo > 0 ? subNo : null,
+            sigunguEng,
+            sidoEng,
+            postalCode);
+
+        return new StandardParsedAddress(
+            RawInput: oldParsed.RawInput,
+            Sido: sidoEng,
+            Sigungu: sigunguEng,
+            RoadName: roadNameEng,
+            IsUnderground: isUnderground,
+            BuildingMainNo: mainNo,
+            BuildingSubNo: subNo > 0 ? subNo : null,
+            DetailAddress: oldParsed.DetailAddress,
+            ReferenceNote: null,
+            IsEnglish: true,
+            PostalCode: postalCode,
+            FullAddress: fullAddress);
+    }
+
+    #endregion
+
+    #region Private Method
+
+    private static string BuildFullAddress(
+        string? detailAddress,
+        string? roadNameEng,
+        bool isUnderground,
+        int? mainNo,
+        int? subNo,
+        string? sigunguEng,
+        string? sidoEng,
+        string? postalCode)
+    {
+        var buildingNumber = mainNo is null
+            ? null
+            : $"{(isUnderground ? "B" : string.Empty)}{mainNo}{(subNo is > 0 ? $"-{subNo}" : string.Empty)}";
+
+        var street = string.Join(' ', new[] { buildingNumber, roadNameEng }
+            .Where(part => !string.IsNullOrWhiteSpace(part)));
+
+        var line1 = string.IsNullOrWhiteSpace(detailAddress)
+            ? street
+            : (string.IsNullOrWhiteSpace(street) ? detailAddress : $"{detailAddress}, {street}");
+
+        var region = string.Join(", ", new[] { sigunguEng, sidoEng }
+            .Where(part => !string.IsNullOrWhiteSpace(part)));
+
+        var line2 = string.IsNullOrWhiteSpace(postalCode)
+            ? region
+            : (string.IsNullOrWhiteSpace(region) ? postalCode : $"{region} {postalCode}");
+
+        return string.Join(", ", new[] { line1, line2, "Republic of Korea" }
+            .Where(part => !string.IsNullOrWhiteSpace(part)));
+    }
+
     [GeneratedRegex(@"(?:,\s*|\s+)(?:Republic of Korea|South Korea|Korea)\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex TrailingCountryRegex();
 
@@ -177,4 +294,6 @@ public sealed partial class EnglishAddressStandardizer : IEnglishAddressStandard
         @"^(?<underground>B)?(?<main>\d+)(?:-(?<sub>\d+))?\s+(?<road>[A-Za-z0-9\-\.\s]+?(?:daero|ro|gil)(?:\s+\d+(?:-?(?:beon)?gil))?)$",
         RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex EnglishRoadAndBuildingRegex();
+
+    #endregion
 }

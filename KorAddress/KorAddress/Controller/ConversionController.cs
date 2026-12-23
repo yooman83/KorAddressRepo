@@ -1,7 +1,5 @@
 using AddressForKoreaAPI.BusinessService;
-using AddressForKoreaAPI.Manager;
 using AddressForKoreaAPI.Helper;
-using AddressForKoreaAPI.Model;
 using AddressForKoreaAPI.Model.Enum;
 using AddressForKoreaAPI.Model.Request;
 using AddressForKoreaAPI.Model.Response;
@@ -12,46 +10,59 @@ namespace AddressForKoreaAPI;
 [ApiController]
 [Route("api/[controller]")]
 public sealed class ConversionController(
-    IConfiguration configuration,
-    IKoreanAddressStandardizer koreanStandardizer,
-    IEnglishAddressStandardizer englishStandardizer,
     IConversionBusinessService conversionBusinessService) : ControllerBase
 {
-    private readonly string _connectionString =
-        configuration.GetConnectionString("TestDB")
-        ?? EnglishAddressConverter.DefaultConnectionString;
+    #region Public Method
 
-    //[HttpGet]
-    //public ActionResult<StandardizedEnglishAddress> ConvertGet([FromQuery] string? address)
-    //    => ConvertAddress(address);
-
-    //[HttpPost]
-    //public ActionResult<StandardizedEnglishAddress> ConvertPost([FromBody] ConvertAddressRequest? request)
-    //    => ConvertAddress(request?.RawAddress);
-
-    [HttpPost("korean-standard")]
+    [HttpPost("to-road-name/kor")]
     public ActionResult<StandardResponse> ConvertToKoreanStandard([FromBody] ConvertAddressRequest? request)
+        => ExecuteConversion(request, conversionBusinessService.ConvertToKoreanStandard);
+
+    [HttpPost("to-road-name/eng")]
+    public ActionResult<StandardResponse> ConvertToEnglishStandard([FromBody] ConvertAddressRequest? request)
+        => ExecuteConversion(request, conversionBusinessService.ConvertToEnglishStandard);
+
+    [HttpPost("to-legacy-jibun/kor")]
+    public ActionResult<LegacyResponse> ConvertToKoreanLegacy([FromBody] ConvertAddressRequest? request)
+        => ExecuteConversion(request, conversionBusinessService.ConvertToKoreanLegacy);
+
+    [HttpPost("to-legacy-jibun/eng")]
+    public ActionResult<LegacyResponse> ConvertToEnglishLegacy([FromBody] ConvertAddressRequest? request)
+        => ExecuteConversion(request, conversionBusinessService.ConvertToEnglishLegacy);
+
+    #endregion
+
+    #region Private Method
+
+    private ActionResult<TResponse> ExecuteConversion<TResponse>(
+        ConvertAddressRequest? request,
+        Func<ConvertAddressRequest, Language, TResponse> convert)
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(request?.RawAddress) && request?.ParsedAddress is null)
+            var providedCount =
+                (!string.IsNullOrWhiteSpace(request?.RawAddress) ? 1 : 0) +
+                (request?.ParsedAddress is not null ? 1 : 0) +
+                (request?.LegacyParsedAddress is not null ? 1 : 0);
+
+            if (providedCount == 0)
             {
-                throw new ArgumentException("Address or ParsedAddress is required.");
+                throw new ArgumentException("One of RawAddress, ParsedAddress, or LegacyParsedAddress is required.");
             }
 
-            if (!string.IsNullOrWhiteSpace(request.RawAddress) && request.ParsedAddress is not null)
+            if (providedCount > 1)
             {
-                throw new ArgumentException("Address and ParsedAddress cannot both be provided.");
+                throw new ArgumentException("Only one of RawAddress, ParsedAddress, or LegacyParsedAddress can be provided.");
             }
 
             Language language = Utils.FindLanguage(request);
-            if(language == Language.Unknown)
+            if (language == Language.Unknown)
             {
                 throw new ArgumentException("Unable to determine the language of the address.");
             }
 
-            var response = conversionBusinessService.ConvertToKoreanStandard(request, language);
-            
+            var response = convert(request!, language);
+
             return Ok(response);
         }
         catch (ArgumentException ex)
@@ -73,37 +84,5 @@ public sealed class ConversionController(
         }
     }
 
-    [HttpPost("english-standard")]
-    public ActionResult<StandardResponse> ConvertToEnglishStandard([FromBody] ConvertAddressRequest? request)
-    {
-        if (string.IsNullOrWhiteSpace(request?.RawAddress))
-        {
-            return BadRequest(new { error = "Address is required." });
-        }
-
-        var parsed = englishStandardizer.Parse(request.RawAddress);
-        return Ok(new StandardResponse { ParsedAddress = parsed });
-    }
-
-    private ActionResult<StandardizedEnglishAddress> ConvertAddress(string? address)
-    {
-        if (string.IsNullOrWhiteSpace(address))
-        {
-            return BadRequest(new { error = "Address is required." });
-        }
-
-        var parsed = koreanStandardizer.Parse(address);
-        var english = parsed.ToEnglishLines(_connectionString);
-
-        if (english is null)
-        {
-            return NotFound(new
-            {
-                error = "Matching Korean road-name address was not found in TestDB.",
-                parsed
-            });
-        }
-
-        return Ok(english);
-    }
+    #endregion
 }

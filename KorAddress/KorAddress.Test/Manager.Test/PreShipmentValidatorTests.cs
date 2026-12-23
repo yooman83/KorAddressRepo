@@ -9,8 +9,8 @@ public class PreShipmentValidatorTests
     private readonly IPreShipmentValidator _validator =
         new PreShipmentValidator(
             new ConfigurationBuilder().Build(),
-            new KoreanAddressStandardizer(),
-            new EnglishAddressStandardizer());
+            new KoreanStandardAddressManager(),
+            new EnglishStandardAddressManager());
 
     [Fact]
     public async Task ValidateAsync_EmptyAddress_ReturnsInvalidInput()

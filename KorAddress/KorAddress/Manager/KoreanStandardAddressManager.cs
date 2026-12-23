@@ -1,10 +1,15 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
+using AddressForKoreaAPI.Helper;
 using AddressForKoreaAPI.Model;
+using Microsoft.Data.SqlClient;
 
 namespace AddressForKoreaAPI.Manager;
 
-public sealed partial class KoreanAddressStandardizer : IKoreanAddressStandardizer
+public sealed partial class KoreanStandardAddressManager(IConfiguration? configuration = null) : IKoreanStandardAddressManager
 {
+    private readonly string _connectionString =
+        configuration?.GetConnectionString("TestDB")
+        ?? Utils.DefaultConnectionString;
     private static readonly Dictionary<string, string> SidoAliases = new(StringComparer.OrdinalIgnoreCase)
     {
         ["서울"] = "서울특별시",
@@ -55,12 +60,14 @@ public sealed partial class KoreanAddressStandardizer : IKoreanAddressStandardiz
         ["제주특별자치도"] = "제주특별자치도"
     };
 
-    public ParsedAddress Parse(string rawAddress)
+    #region Public Method
+
+    public StandardParsedAddress Parse(string rawAddress)
     {
         var working = (rawAddress ?? string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(working))
         {
-            return new ParsedAddress(
+            return new StandardParsedAddress(
                 RawInput: rawAddress ?? string.Empty,
                 Sido: null,
                 Sigungu: null,
@@ -153,7 +160,7 @@ public sealed partial class KoreanAddressStandardizer : IKoreanAddressStandardiz
             referenceNote is null ? null : $"({referenceNote})"
         }.Where(part => !string.IsNullOrWhiteSpace(part)));
 
-        return new ParsedAddress(
+        return new StandardParsedAddress(
             RawInput: rawAddress ?? string.Empty,
             Sido: sido,
             Sigungu: sigungu,
@@ -166,6 +173,128 @@ public sealed partial class KoreanAddressStandardizer : IKoreanAddressStandardiz
             FullAddress: fullAddress
         );
     }
+
+    public StandardParsedAddress? ConvertToStandard(LegacyParsedAddress oldParsed)
+    {
+        if (string.IsNullOrWhiteSpace(oldParsed.LegalEmdName) || oldParsed.JibunMainNo is null)
+        {
+            return null;
+        }
+
+        const string sql = """
+            SELECT TOP (1)
+                k.SidoName,
+                k.SigunguName,
+                k.RoadName,
+                k.UndergroundYn,
+                k.BuildingMainNo,
+                k.BuildingSubNo,
+                k.PostalCode,
+                k.SigunguBldgName,
+                k.RegistryBldgName,
+                k.LegalEmdName
+            FROM (
+                SELECT k1.RoadAddrMgmtNo, 1 AS Priority
+                FROM dbo.RoadAddress_Kor AS k1
+                WHERE k1.LegalEmdName = @LegalEmdName
+                  AND k1.MountainYn = @MountainYn
+                  AND k1.JibunMainNo = @JibunMainNo
+                  AND k1.JibunSubNo = @JibunSubNo
+                  AND (@Sido IS NULL OR k1.SidoName = @Sido)
+                  AND (@Sigungu IS NULL OR k1.SigunguName = @Sigungu)
+                  AND (@LegalRiName IS NULL OR k1.LegalRiName = @LegalRiName)
+                UNION ALL
+                SELECT j.RoadAddrMgmtNo, 2 AS Priority
+                FROM dbo.RelatedJibun_Kor AS j
+                WHERE j.LegalEmdName = @LegalEmdName
+                  AND j.MountainYn = @MountainYn
+                  AND j.JibunMainNo = @JibunMainNo
+                  AND j.JibunSubNo = @JibunSubNo
+                  AND (@Sido IS NULL OR j.SidoName = @Sido)
+                  AND (@Sigungu IS NULL OR j.SigunguName = @Sigungu)
+                  AND (@LegalRiName IS NULL OR j.LegalRiName = @LegalRiName)
+            ) AS m
+            INNER JOIN dbo.RoadAddress_Kor AS k
+                ON m.RoadAddrMgmtNo = k.RoadAddrMgmtNo
+            ORDER BY m.Priority;
+            """;
+
+        using var conn = new SqlConnection(_connectionString);
+        conn.Open();
+
+        using var cmd = new SqlCommand(sql, conn);
+        cmd.Parameters.AddWithValue("@LegalEmdName", oldParsed.LegalEmdName);
+        cmd.Parameters.AddWithValue("@MountainYn", oldParsed.IsMountain ? "1" : "0");
+        cmd.Parameters.AddWithValue("@JibunMainNo", oldParsed.JibunMainNo.Value);
+        cmd.Parameters.AddWithValue("@JibunSubNo", oldParsed.JibunSubNo ?? 0);
+        cmd.Parameters.AddWithValue("@Sido", (object?)oldParsed.Sido ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@Sigungu", (object?)oldParsed.Sigungu ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@LegalRiName", (object?)oldParsed.LegalRiName ?? DBNull.Value);
+
+        using var reader = cmd.ExecuteReader();
+        if (!reader.Read())
+        {
+            return null;
+        }
+
+        var sido = reader.IsDBNull(0) ? null : reader.GetString(0).Trim();
+        var sigungu = reader.IsDBNull(1) ? null : reader.GetString(1).Trim();
+        var roadName = reader.IsDBNull(2) ? null : reader.GetString(2).Trim();
+        var isUnderground = reader.GetString(3).Trim() == "1";
+        var mainNo = reader.GetInt32(4);
+        var subNo = reader.GetInt32(5);
+        var postalCode = reader.IsDBNull(6) ? oldParsed.PostalCode : reader.GetString(6).Trim();
+        var sigunguBldg = reader.IsDBNull(7) ? null : reader.GetString(7).Trim();
+        var registryBldg = reader.IsDBNull(8) ? null : reader.GetString(8).Trim();
+        var emdName = reader.IsDBNull(9) ? oldParsed.LegalEmdName : reader.GetString(9).Trim();
+
+        var bldgName = !string.IsNullOrWhiteSpace(sigunguBldg)
+            ? sigunguBldg
+            : (!string.IsNullOrWhiteSpace(registryBldg) ? registryBldg : null);
+
+        var referenceNote = string.Join(", ",
+            new[] { emdName, bldgName }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        if (string.IsNullOrWhiteSpace(referenceNote))
+        {
+            referenceNote = oldParsed.ReferenceNote;
+        }
+
+        var buildingNumber = $"{(isUnderground ? "지하" : string.Empty)}{mainNo}{(subNo > 0 ? $"-{subNo}" : string.Empty)}";
+        var fullAddress = string.Join(' ', new[]
+        {
+            sido,
+            sigungu,
+            roadName,
+            buildingNumber,
+            oldParsed.DetailAddress,
+            string.IsNullOrWhiteSpace(referenceNote) ? null : $"({referenceNote})"
+        }.Where(part => !string.IsNullOrWhiteSpace(part)));
+
+        if (!string.IsNullOrWhiteSpace(postalCode))
+        {
+            fullAddress = string.IsNullOrWhiteSpace(fullAddress)
+                ? postalCode
+                : $"{fullAddress}, {postalCode}";
+        }
+
+        return new StandardParsedAddress(
+            RawInput: oldParsed.RawInput,
+            Sido: sido,
+            Sigungu: sigungu,
+            RoadName: roadName,
+            IsUnderground: isUnderground,
+            BuildingMainNo: mainNo,
+            BuildingSubNo: subNo > 0 ? subNo : null,
+            DetailAddress: oldParsed.DetailAddress,
+            ReferenceNote: referenceNote,
+            IsEnglish: false,
+            PostalCode: postalCode,
+            FullAddress: fullAddress);
+    }
+
+    #endregion
+
+    #region Private Method
 
     private static bool IsSigunguToken(string token) =>
         token.EndsWith("시", StringComparison.Ordinal) ||
@@ -187,4 +316,6 @@ public sealed partial class KoreanAddressStandardizer : IKoreanAddressStandardiz
         @"^(?:,\s*)?(?<detail>(?:\d+\s*동|\d+\s*층|\d+\s*호|B?\d+\s*층|지하\s*\d+\s*층|제?\d+동\s*제?\d+호).*)$",
         RegexOptions.Compiled)]
     private static partial Regex DetailAddressRegex();
+
+    #endregion
 }

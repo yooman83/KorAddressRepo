@@ -2,9 +2,9 @@ using AddressForKoreaAPI.Manager;
 
 namespace KorAddress.Test;
 
-public class KoreanAddressStandardizerTests
+public class KoreanStandardAddressManagerTests
 {
-    private readonly IKoreanAddressStandardizer _parser = new KoreanAddressStandardizer();
+    private readonly IKoreanStandardAddressManager _parser = new KoreanStandardAddressManager();
 
     [Fact]
     public void Parse_StandardRoadAddressWithDetailAndNote_ExtractsAllParts()

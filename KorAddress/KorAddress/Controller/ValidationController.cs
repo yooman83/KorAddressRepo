@@ -10,6 +10,8 @@ namespace AddressForKoreaAPI;
 [Route("api/[controller]")]
 public sealed class ValidationController(IPreShipmentValidator validator) : ControllerBase
 {
+    #region Public Method
+
     [HttpGet("validate")]
     public Task<ActionResult<PreShipmentValidationResult>> ValidateGet(
         [FromQuery] string? address,
@@ -22,6 +24,10 @@ public sealed class ValidationController(IPreShipmentValidator validator) : Cont
         [FromBody] ValidateAddressRequest? request,
         CancellationToken cancellationToken)
         => ValidateAddressAsync(request?.Address, request?.PostalCode, cancellationToken);
+
+    #endregion
+
+    #region Private Method
 
     private async Task<ActionResult<PreShipmentValidationResult>> ValidateAddressAsync(
         string? address,
@@ -40,4 +46,6 @@ public sealed class ValidationController(IPreShipmentValidator validator) : Cont
 
         return Ok(result);
     }
+
+    #endregion
 }

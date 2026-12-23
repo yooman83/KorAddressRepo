@@ -1,4 +1,4 @@
-﻿using AddressForKoreaAPI.BusinessService;
+using AddressForKoreaAPI.BusinessService;
 using AddressForKoreaAPI.Manager;
 
 namespace AddressForKoreaAPI;
@@ -11,8 +11,10 @@ public partial class Program
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
-        builder.Services.AddSingleton<IKoreanAddressStandardizer, KoreanAddressStandardizer>();
-        builder.Services.AddSingleton<IEnglishAddressStandardizer, EnglishAddressStandardizer>();
+        builder.Services.AddSingleton<IKoreanStandardAddressManager, KoreanStandardAddressManager>();
+        builder.Services.AddSingleton<IEnglishStandardAddressManager, EnglishStandardAddressManager>();
+        builder.Services.AddSingleton<IKoreanLegacyAddressManager, KoreanLegacyAddressManager>();
+        builder.Services.AddSingleton<IEnglishLegacyAddressManager, EnglishLegacyAddressManager>();
         builder.Services.AddScoped<IConversionBusinessService, ConversionBusinessService>();
         builder.Services.AddScoped<IPreShipmentValidator, PreShipmentValidator>();
 

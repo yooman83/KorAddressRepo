@@ -1,6 +1,6 @@
 namespace AddressForKoreaAPI.Model;
 
-public sealed record ParsedAddress(
+public sealed record StandardParsedAddress(
     string? RawInput,
     string? Sido,
     string? Sigungu,
