@@ -12,13 +12,6 @@ public sealed class ValidationController(IPreShipmentValidator validator) : Cont
 {
     #region Public Method
 
-    [HttpGet("validate")]
-    public Task<ActionResult<PreShipmentValidationResult>> ValidateGet(
-        [FromQuery] string? address,
-        [FromQuery] string? postalCode,
-        CancellationToken cancellationToken)
-        => ValidateAddressAsync(address, postalCode, cancellationToken);
-
     [HttpPost("validate")]
     public Task<ActionResult<PreShipmentValidationResult>> ValidatePost(
         [FromBody] ValidateAddressRequest? request,
@@ -34,17 +27,29 @@ public sealed class ValidationController(IPreShipmentValidator validator) : Cont
         string? postalCode,
         CancellationToken cancellationToken)
     {
-        var result = await validator.ValidateAsync(
-            address,
-            postalCode,
-            cancellationToken);
-
-        if (result.MatchStatus == MatchStatus.InvalidInput)
+        try
         {
-            return BadRequest(result);
-        }
+            var result = await validator.ValidateAsync(
+                address,
+                postalCode,
+                cancellationToken);
 
-        return Ok(result);
+            if (result.MatchStatus == MatchStatus.InvalidInput)
+            {
+                return BadRequest(result);
+            }
+
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            var errorMessage = string.IsNullOrWhiteSpace(ex.Message)
+                ? "An unexpected error occurred while validating the address."
+                : ex.Message;
+
+            return StatusCode(StatusCodes.Status500InternalServerError,
+                new { error = errorMessage });
+        }
     }
 
     #endregion

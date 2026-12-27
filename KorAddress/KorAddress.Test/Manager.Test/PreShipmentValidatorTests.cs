@@ -10,7 +10,9 @@ public class PreShipmentValidatorTests
         new PreShipmentValidator(
             new ConfigurationBuilder().Build(),
             new KoreanStandardAddressManager(),
-            new EnglishStandardAddressManager());
+            new EnglishStandardAddressManager(),
+            new KoreanLegacyAddressManager(),
+            new EnglishLegacyAddressManager());
 
     [Fact]
     public async Task ValidateAsync_EmptyAddress_ReturnsInvalidInput()
@@ -19,7 +21,7 @@ public class PreShipmentValidatorTests
 
         Assert.False(result.IsShipReady);
         Assert.Equal(MatchStatus.InvalidInput, result.MatchStatus);
-        Assert.Contains(result.Issues, i => i.Code == "EMPTY_ADDRESS");
+        Assert.Contains(result.Issues, i => i.Code == ValidationIssueCode.EMPTY_ADDRESS);
     }
 
     [Fact]
@@ -29,7 +31,7 @@ public class PreShipmentValidatorTests
 
         Assert.False(result.IsShipReady);
         Assert.Equal(MatchStatus.Unparsed, result.MatchStatus);
-        Assert.Contains(result.Issues, i => i.Code == "ROAD_ADDRESS_NOT_PARSED");
+        Assert.Contains(result.Issues, i => i.Code == ValidationIssueCode.ROAD_ADDRESS_NOT_PARSED);
     }
 
     [Fact]
@@ -75,7 +77,7 @@ public class PreShipmentValidatorTests
 
         Assert.True(result.IsShipReady);
         Assert.Equal(MatchStatus.MatchedWithWarnings, result.MatchStatus);
-        Assert.Contains(result.Issues, i => i.Code == "POSTAL_CODE_MISMATCH");
-        Assert.Contains(result.Issues, i => i.Code == "MISSING_DETAIL_ADDRESS");
+        Assert.Contains(result.Issues, i => i.Code == ValidationIssueCode.POSTAL_CODE_MISMATCH);
+        Assert.Contains(result.Issues, i => i.Code == ValidationIssueCode.MISSING_DETAIL_ADDRESS);
     }
 }

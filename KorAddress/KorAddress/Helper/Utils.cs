@@ -1,15 +1,36 @@
 ﻿using System.Text.RegularExpressions;
 using AddressForKoreaAPI.Model.Enum;
 using AddressForKoreaAPI.Model.Request;
+using Microsoft.Extensions.Configuration;
 
 namespace AddressForKoreaAPI.Helper;
 
 public static partial class Utils
 {
-    public const string DefaultConnectionString =
-        @"Server=(localdb)\MSSQLLocalDB;Database=TestDB;Integrated Security=True;TrustServerCertificate=True;";
+    public static string DefaultConnectionString => GetConnectionString(null);
 
     #region Public Method
+
+    public static string GetConnectionString(IConfiguration? configuration)
+    {
+        var connStr = configuration?.GetConnectionString("KorAddressDB");
+        if (!string.IsNullOrWhiteSpace(connStr))
+        {
+            return connStr;
+        }
+
+        var env = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Production";
+        var config = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: true)
+            .AddJsonFile($"appsettings.{env}.json", optional: true)
+            .AddUserSecrets(typeof(Utils).Assembly, optional: true)
+            .AddEnvironmentVariables()
+            .Build();
+
+        return config.GetConnectionString("KorAddressDB")
+            ?? throw new InvalidOperationException("Connection string 'ConnectionStrings:KorAddressDB' is not configured.");
+    }
 
     public static Language FindLanguage(ConvertAddressRequest? request)
     {

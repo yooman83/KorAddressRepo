@@ -1,7 +1,9 @@
+using AddressForKoreaAPI.Model.Enum;
+
 namespace AddressForKoreaAPI.Model
 {
     public sealed record ValidationIssue(
-        string Code,
+        ValidationIssueCode Code,
         string Severity,
         string Message
     );

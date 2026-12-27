@@ -1,0 +1,644 @@
+{
+openapi: "3.0.4",
+info: {
+title: "KoreanAddress.API",
+version: "1.0"
+},
+paths: {
+/api/Conversion/to-road-name/kor: {
+post: {
+tags: [
+"Conversion"
+],
+requestBody: {
+content: {
+application/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+},
+example: {
+rawAddress: "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+},
+application/*+json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+}
+}
+},
+responses: {
+200: {
+description: "OK",
+content: {
+text/plain: {
+schema: {
+$ref: "#/components/schemas/StandardResponse"
+}
+},
+application/json: {
+schema: {
+$ref: "#/components/schemas/StandardResponse"
+},
+example: {
+parsedAddress: {
+rawInput: "77-6 Sejongno, Jongno-gu, Seoul, 03171",
+sido: "서울특별시",
+sigungu: "종로구",
+roadName: "세종대로",
+isUnderground: false,
+buildingMainNo: 209,
+buildingSubNo: null,
+detailAddress: null,
+referenceNote: "정부서울청사",
+isEnglish: false,
+postalCode: "03171",
+fullAddress: "서울특별시 종로구 세종대로 209 (정부서울청사), 03171"
+}
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/StandardResponse"
+}
+}
+}
+}
+}
+}
+},
+/api/Conversion/to-road-name/eng: {
+post: {
+tags: [
+"Conversion"
+],
+requestBody: {
+content: {
+application/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+},
+example: {
+rawAddress: "서울특별시 강남구 테헤란로 152, 10층 (역삼동, 강남파이낸스센터)"
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+},
+application/*+json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+}
+}
+},
+responses: {
+200: {
+description: "OK",
+content: {
+text/plain: {
+schema: {
+$ref: "#/components/schemas/StandardResponse"
+}
+},
+application/json: {
+schema: {
+$ref: "#/components/schemas/StandardResponse"
+},
+example: {
+parsedAddress: {
+rawInput: "서울특별시 강남구 테헤란로 152, 10층 (역삼동, 강남파이낸스센터)",
+sido: "Seoul",
+sigungu: "Gangnam-gu",
+roadName: "Teheran-ro",
+isUnderground: false,
+buildingMainNo: 152,
+buildingSubNo: null,
+detailAddress: "10F",
+referenceNote: null,
+isEnglish: true,
+postalCode: "06236",
+fullAddress: "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea"
+}
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/StandardResponse"
+}
+}
+}
+}
+}
+}
+},
+/api/Conversion/to-legacy-jibun/kor: {
+post: {
+tags: [
+"Conversion"
+],
+requestBody: {
+content: {
+application/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+},
+example: {
+rawAddress: "서울특별시 강남구 테헤란로 152, 10층"
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+},
+application/*+json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+}
+}
+},
+responses: {
+200: {
+description: "OK",
+content: {
+text/plain: {
+schema: {
+$ref: "#/components/schemas/LegacyResponse"
+}
+},
+application/json: {
+schema: {
+$ref: "#/components/schemas/LegacyResponse"
+},
+example: {
+legacyParsedResponse: {
+rawInput: "서울특별시 강남구 테헤란로 152, 10층",
+sido: "서울특별시",
+sigungu: "강남구",
+legalEmdName: "역삼동",
+legalRiName: null,
+isMountain: false,
+jibunMainNo: 737,
+jibunSubNo: null,
+detailAddress: "10층",
+referenceNote: null,
+isEnglish: false,
+postalCode: "06236",
+fullAddress: "서울특별시 강남구 역삼동 737 10층, 06236"
+}
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/LegacyResponse"
+}
+}
+}
+}
+}
+}
+},
+/api/Conversion/to-legacy-jibun/eng: {
+post: {
+tags: [
+"Conversion"
+],
+requestBody: {
+content: {
+application/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+},
+example: {
+rawAddress: "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236"
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+},
+application/*+json: {
+schema: {
+$ref: "#/components/schemas/ConvertAddressRequest"
+}
+}
+}
+},
+responses: {
+200: {
+description: "OK",
+content: {
+text/plain: {
+schema: {
+$ref: "#/components/schemas/LegacyResponse"
+}
+},
+application/json: {
+schema: {
+$ref: "#/components/schemas/LegacyResponse"
+},
+example: {
+legacyParsedResponse: {
+rawInput: "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236",
+sido: "Seoul",
+sigungu: "Gangnam-gu",
+legalEmdName: "Yeoksam-dong",
+legalRiName: null,
+isMountain: false,
+jibunMainNo: 737,
+jibunSubNo: null,
+detailAddress: "10F",
+referenceNote: null,
+isEnglish: true,
+postalCode: "06236",
+fullAddress: "10F, 737 Yeoksam-dong, Gangnam-gu, Seoul 06236, Republic of Korea"
+}
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/LegacyResponse"
+}
+}
+}
+}
+}
+}
+},
+/api/Validation/validate: {
+post: {
+tags: [
+"Validation"
+],
+requestBody: {
+content: {
+application/json: {
+schema: {
+$ref: "#/components/schemas/ValidateAddressRequest"
+},
+example: {
+address: "서울특별시 종로구 자하문로 96",
+postalCode: "03047"
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/ValidateAddressRequest"
+}
+},
+application/*+json: {
+schema: {
+$ref: "#/components/schemas/ValidateAddressRequest"
+}
+}
+}
+},
+responses: {
+200: {
+description: "OK",
+content: {
+text/plain: {
+schema: {
+$ref: "#/components/schemas/PreShipmentValidationResult"
+}
+},
+application/json: {
+schema: {
+$ref: "#/components/schemas/PreShipmentValidationResult"
+},
+example: {
+isShipReady: true,
+matchStatus: "Exact",
+suppliedPostalCode: "03047",
+normalizedPostalCode: "03047",
+extractedDetailAddress: null,
+canonical: {
+buildingManagementNo: "11110101310001200009600000",
+postalCode: "03047",
+sido: "서울특별시",
+sigungu: "종로구",
+roadName: "자하문로",
+buildingMainNo: 96,
+buildingSubNo: 0,
+buildingName: "평안빌",
+roadAddressKo: "서울특별시 종로구 자하문로 96",
+roadAddressEn: "96 Jahamun-ro, Jongno-gu, Seoul 03047"
+},
+issues: []
+}
+},
+text/json: {
+schema: {
+$ref: "#/components/schemas/PreShipmentValidationResult"
+}
+}
+}
+}
+}
+}
+}
+},
+components: {
+schemas: {
+CanonicalAddress: {
+type: "object",
+properties: {
+buildingManagementNo: {
+type: "string",
+nullable: true
+},
+postalCode: {
+type: "string",
+nullable: true
+},
+sido: {
+type: "string",
+nullable: true
+},
+sigungu: {
+type: "string",
+nullable: true
+},
+roadName: {
+type: "string",
+nullable: true
+},
+buildingMainNo: {
+type: "integer",
+format: "int32"
+},
+buildingSubNo: {
+type: "integer",
+format: "int32"
+},
+buildingName: {
+type: "string",
+nullable: true
+},
+roadAddressKo: {
+type: "string",
+nullable: true
+},
+roadAddressEn: {
+type: "string",
+nullable: true
+}
+},
+additionalProperties: false
+},
+ConvertAddressRequest: {
+type: "object",
+properties: {
+rawAddress: {
+type: "string",
+nullable: true
+},
+parsedAddress: {
+$ref: "#/components/schemas/StandardParsedAddress"
+},
+legacyParsedAddress: {
+$ref: "#/components/schemas/LegacyParsedAddress"
+}
+},
+additionalProperties: false
+},
+LegacyParsedAddress: {
+type: "object",
+properties: {
+rawInput: {
+type: "string",
+nullable: true
+},
+sido: {
+type: "string",
+nullable: true
+},
+sigungu: {
+type: "string",
+nullable: true
+},
+legalEmdName: {
+type: "string",
+nullable: true
+},
+legalRiName: {
+type: "string",
+nullable: true
+},
+isMountain: {
+type: "boolean"
+},
+jibunMainNo: {
+type: "integer",
+format: "int32",
+nullable: true
+},
+jibunSubNo: {
+type: "integer",
+format: "int32",
+nullable: true
+},
+detailAddress: {
+type: "string",
+nullable: true
+},
+referenceNote: {
+type: "string",
+nullable: true
+},
+isEnglish: {
+type: "boolean"
+},
+postalCode: {
+type: "string",
+nullable: true
+},
+fullAddress: {
+type: "string",
+nullable: true
+}
+},
+additionalProperties: false
+},
+LegacyResponse: {
+type: "object",
+properties: {
+legacyParsedResponse: {
+$ref: "#/components/schemas/LegacyParsedAddress"
+}
+},
+additionalProperties: false
+},
+MatchStatus: {
+enum: [
+"Exact",
+"MatchedWithWarnings",
+"InvalidInput",
+"Unparsed",
+"NotFound",
+"Ambiguous"
+],
+type: "string"
+},
+PreShipmentValidationResult: {
+type: "object",
+properties: {
+isShipReady: {
+type: "boolean"
+},
+matchStatus: {
+$ref: "#/components/schemas/MatchStatus"
+},
+suppliedPostalCode: {
+type: "string",
+nullable: true
+},
+normalizedPostalCode: {
+type: "string",
+nullable: true
+},
+extractedDetailAddress: {
+type: "string",
+nullable: true
+},
+canonical: {
+$ref: "#/components/schemas/CanonicalAddress"
+},
+issues: {
+type: "array",
+items: {
+$ref: "#/components/schemas/ValidationIssue"
+},
+nullable: true
+}
+},
+additionalProperties: false
+},
+StandardParsedAddress: {
+type: "object",
+properties: {
+rawInput: {
+type: "string",
+nullable: true
+},
+sido: {
+type: "string",
+nullable: true
+},
+sigungu: {
+type: "string",
+nullable: true
+},
+roadName: {
+type: "string",
+nullable: true
+},
+isUnderground: {
+type: "boolean"
+},
+buildingMainNo: {
+type: "integer",
+format: "int32",
+nullable: true
+},
+buildingSubNo: {
+type: "integer",
+format: "int32",
+nullable: true
+},
+detailAddress: {
+type: "string",
+nullable: true
+},
+referenceNote: {
+type: "string",
+nullable: true
+},
+isEnglish: {
+type: "boolean"
+},
+postalCode: {
+type: "string",
+nullable: true
+},
+fullAddress: {
+type: "string",
+nullable: true
+}
+},
+additionalProperties: false
+},
+StandardResponse: {
+type: "object",
+properties: {
+parsedAddress: {
+$ref: "#/components/schemas/StandardParsedAddress"
+}
+},
+additionalProperties: false
+},
+ValidateAddressRequest: {
+type: "object",
+properties: {
+address: {
+type: "string",
+nullable: true
+},
+postalCode: {
+type: "string",
+nullable: true
+}
+},
+additionalProperties: false
+},
+ValidationIssue: {
+type: "object",
+properties: {
+code: {
+$ref: "#/components/schemas/ValidationIssueCode"
+},
+severity: {
+type: "string",
+nullable: true
+},
+message: {
+type: "string",
+nullable: true
+}
+},
+additionalProperties: false
+},
+ValidationIssueCode: {
+enum: [
+"INVALID_POSTAL_CODE",
+"EMPTY_ADDRESS",
+"ROAD_ADDRESS_NOT_PARSED",
+"ADDRESS_NOT_FOUND",
+"AMBIGUOUS_MATCH",
+"POSTAL_CODE_MISMATCH",
+"MISSING_DETAIL_ADDRESS",
+"LEGACY_JIBUN_ADDRESS_FOUND"
+],
+type: "string"
+}
+}
+},
+tags: [
+{
+name: "Conversion"
+},
+{
+name: "Validation"
+}
+]
+}

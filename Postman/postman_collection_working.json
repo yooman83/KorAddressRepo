@@ -1,0 +1,1227 @@
+{
+    "item":  [
+                 {
+                     "name":  "KorAddress",
+                     "item":  [
+                                  {
+                                      "name":  "to korean-standard",
+                                      "item":  [
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "to english-standard",
+                                      "item":  [
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "to korean legacy",
+                                      "item":  [
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "to english legacy",
+                                      "item":  [
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "Validation",
+                                      "item":  [
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/validation/validate",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "validation",
+                                                                                                "validate"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"address\": \"서울특별시 강남구 테헤란로 152 21층\",\n  \"postalCode\": \"06236\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "Validate Kor",
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "request":  {
+                                                                       "url":  {
+                                                                                   "host":  [
+                                                                                                "localhost"
+                                                                                            ],
+                                                                                   "protocol":  "https",
+                                                                                   "raw":  "https://localhost:49635/api/validation/validate",
+                                                                                   "port":  "49635",
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "validation",
+                                                                                                "validate"
+                                                                                            ]
+                                                                               },
+                                                                       "method":  "POST",
+                                                                       "body":  {
+                                                                                    "raw":  "{\n  \"address\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\",\n  \"postalCode\": \"06236\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                },
+                                                                                    "mode":  "raw"
+                                                                                },
+                                                                       "header":  [
+
+                                                                                  ]
+                                                                   },
+                                                       "name":  "Validate Eng",
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  }
+                              ]
+                 }
+             ],
+    "info":  {
+                 "name":  "KorAddress API",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "_postman_id":  "7946e44f-8110-4582-b290-5ac247c63369"
+             }
+}

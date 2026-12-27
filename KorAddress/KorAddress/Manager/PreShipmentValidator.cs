@@ -1,3 +1,4 @@
+using System.Data;
 using System.Text.RegularExpressions;
 using AddressForKoreaAPI.Helper;
 using AddressForKoreaAPI.Model;
@@ -12,16 +13,22 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
     private readonly string _connectionString;
     private readonly IKoreanStandardAddressManager _koreanStandardizer;
     private readonly IEnglishStandardAddressManager _englishStandardizer;
+    private readonly IKoreanLegacyAddressManager _koreanLegacyManager;
+    private readonly IEnglishLegacyAddressManager _englishLegacyManager;
 
     public PreShipmentValidator(
         IConfiguration configuration,
         IKoreanStandardAddressManager koreanStandardizer,
-        IEnglishStandardAddressManager englishStandardizer)
+        IEnglishStandardAddressManager englishStandardizer,
+        IKoreanLegacyAddressManager koreanLegacyManager,
+        IEnglishLegacyAddressManager englishLegacyManager)
     {
-        _connectionString = configuration.GetConnectionString("TestDB")
+        _connectionString = configuration.GetConnectionString("KorAddressDB")
             ?? Utils.DefaultConnectionString;
         _koreanStandardizer = koreanStandardizer;
         _englishStandardizer = englishStandardizer;
+        _koreanLegacyManager = koreanLegacyManager;
+        _englishLegacyManager = englishLegacyManager;
     }
 
     #region Public Method
@@ -37,14 +44,14 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
         if (!string.IsNullOrWhiteSpace(suppliedPostalCode) && normalizedSuppliedPostal is null)
         {
             issues.Add(new ValidationIssue(
-                "INVALID_POSTAL_CODE",
+                ValidationIssueCode.INVALID_POSTAL_CODE,
                 "Warning",
-                $"Supplied postal code '{suppliedPostalCode.Trim()}' is not a valid 5-digit Korean postal code."));
+                $"Supplied postal code '{suppliedPostalCode.Trim()}' is not a valid 5-digit Korean postal code. Use normalizedPostalCode for shipping if the address matched."));
         }
 
         if (string.IsNullOrWhiteSpace(rawAddress))
         {
-            issues.Add(new ValidationIssue("EMPTY_ADDRESS", "Error", "Address is required."));
+            issues.Add(new ValidationIssue(ValidationIssueCode.EMPTY_ADDRESS, "Error", "Address is required."));
             return new PreShipmentValidationResult(
                 IsShipReady: false,
                 MatchStatus: MatchStatus.InvalidInput,
@@ -56,6 +63,24 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
         }
 
         var isEnglishInput = Utils.FindLanguage(rawAddress) == Language.Eng;
+        var addressType = Utils.FindAddressType(rawAddress);
+
+        if (addressType == AddressType.OldJibunAddr)
+        {
+            issues.Add(new ValidationIssue(
+                ValidationIssueCode.LEGACY_JIBUN_ADDRESS_FOUND,
+                "Warning",
+                "Legacy jibun address detected; road-name address is recommended."));
+
+            return await ValidateLegacyJibunAsync(
+                rawAddress,
+                isEnglishInput,
+                suppliedPostalCode,
+                normalizedSuppliedPostal,
+                _connectionString,
+                issues,
+                cancellationToken);
+        }
 
         var connStr = _connectionString;
 
@@ -83,6 +108,68 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
 
     #region Private Method
 
+    private async Task<PreShipmentValidationResult> ValidateLegacyJibunAsync(
+        string rawAddress,
+        bool isEnglishInput,
+        string? suppliedPostalCode,
+        string? normalizedSuppliedPostal,
+        string connStr,
+        List<ValidationIssue> issues,
+        CancellationToken cancellationToken)
+    {
+        StandardParsedAddress? converted;
+        string? extractedDetail;
+
+        if (isEnglishInput)
+        {
+            var legacy = _englishLegacyManager.Parse(rawAddress);
+            extractedDetail = legacy.DetailAddress;
+            converted = _englishStandardizer.ConvertToStandard(legacy);
+        }
+        else
+        {
+            var legacy = _koreanLegacyManager.Parse(rawAddress);
+            extractedDetail = legacy.DetailAddress;
+            converted = _koreanStandardizer.ConvertToStandard(legacy);
+        }
+
+        if (converted is null || string.IsNullOrWhiteSpace(converted.RoadName) || converted.BuildingMainNo is null)
+        {
+            issues.Add(new ValidationIssue(
+                ValidationIssueCode.ADDRESS_NOT_FOUND,
+                "Error",
+                "Matching road-name address for the legacy jibun input was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records)."));
+
+            return new PreShipmentValidationResult(
+                IsShipReady: false,
+                MatchStatus: MatchStatus.NotFound,
+                SuppliedPostalCode: suppliedPostalCode,
+                NormalizedPostalCode: normalizedSuppliedPostal,
+                ExtractedDetailAddress: extractedDetail,
+                Canonical: null,
+                Issues: issues);
+        }
+
+        if (isEnglishInput)
+        {
+            return await ValidateEnglishParsedAsync(
+                converted,
+                suppliedPostalCode,
+                normalizedSuppliedPostal,
+                connStr,
+                issues,
+                cancellationToken);
+        }
+
+        return await ValidateKoreanParsedAsync(
+            converted,
+            suppliedPostalCode,
+            normalizedSuppliedPostal,
+            connStr,
+            issues,
+            cancellationToken);
+    }
+
     private async Task<PreShipmentValidationResult> ValidateKoreanAsync(
         string rawAddress,
         string? suppliedPostalCode,
@@ -92,10 +179,27 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
         CancellationToken cancellationToken)
     {
         var parsed = _koreanStandardizer.Parse(rawAddress);
+        return await ValidateKoreanParsedAsync(
+            parsed,
+            suppliedPostalCode,
+            normalizedSuppliedPostal,
+            connStr,
+            issues,
+            cancellationToken);
+    }
+
+    private async Task<PreShipmentValidationResult> ValidateKoreanParsedAsync(
+        StandardParsedAddress parsed,
+        string? suppliedPostalCode,
+        string? normalizedSuppliedPostal,
+        string connStr,
+        List<ValidationIssue> issues,
+        CancellationToken cancellationToken)
+    {
         if (string.IsNullOrWhiteSpace(parsed.RoadName) || parsed.BuildingMainNo is null)
         {
             issues.Add(new ValidationIssue(
-                "ROAD_ADDRESS_NOT_PARSED",
+                ValidationIssueCode.ROAD_ADDRESS_NOT_PARSED,
                 "Error",
                 "Could not parse a Korean road name and building number from the input."));
 
@@ -166,10 +270,27 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
         CancellationToken cancellationToken)
     {
         var parsed = _englishStandardizer.Parse(rawAddress);
+        return await ValidateEnglishParsedAsync(
+            parsed,
+            suppliedPostalCode,
+            normalizedSuppliedPostal,
+            connStr,
+            issues,
+            cancellationToken);
+    }
+
+    private async Task<PreShipmentValidationResult> ValidateEnglishParsedAsync(
+        StandardParsedAddress parsed,
+        string? suppliedPostalCode,
+        string? normalizedSuppliedPostal,
+        string connStr,
+        List<ValidationIssue> issues,
+        CancellationToken cancellationToken)
+    {
         if (string.IsNullOrWhiteSpace(parsed.RoadName) || parsed.BuildingMainNo is null)
         {
             issues.Add(new ValidationIssue(
-                "ROAD_ADDRESS_NOT_PARSED",
+                ValidationIssueCode.ROAD_ADDRESS_NOT_PARSED,
                 "Error",
                 "Could not parse an English Korean road name and building number from the input."));
 
@@ -210,19 +331,22 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
               AND e.BuildingSubNo = @BuildingSubNo
               AND e.UndergroundYn = @UndergroundYn
               AND (@SidoEng IS NULL OR e.SidoNameEng = @SidoEng)
-              AND (@SigunguEng IS NULL OR e.SigunguNameEng = @SigunguEng);
+              AND (@SigunguEng IS NULL
+                   OR e.SigunguNameEng = @SigunguEng
+                   OR e.SigunguNameEng LIKE @SigunguEng + ', %')
+            OPTION (RECOMPILE);
             """;
 
         await using var conn = new SqlConnection(connStr);
         await conn.OpenAsync(cancellationToken);
 
         await using var cmd = new SqlCommand(sql, conn);
-        cmd.Parameters.AddWithValue("@RoadNameEng", parsed.RoadName);
-        cmd.Parameters.AddWithValue("@BuildingMainNo", parsed.BuildingMainNo.Value);
-        cmd.Parameters.AddWithValue("@BuildingSubNo", parsed.BuildingSubNo ?? 0);
-        cmd.Parameters.AddWithValue("@UndergroundYn", parsed.IsUnderground ? "1" : "0");
-        cmd.Parameters.AddWithValue("@SidoEng", (object?)parsed.Sido ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@SigunguEng", (object?)parsed.Sigungu ?? DBNull.Value);
+        cmd.Parameters.Add("@RoadNameEng", SqlDbType.VarChar, 80).Value = parsed.RoadName;
+        cmd.Parameters.Add("@BuildingMainNo", SqlDbType.Int).Value = parsed.BuildingMainNo.Value;
+        cmd.Parameters.Add("@BuildingSubNo", SqlDbType.Int).Value = parsed.BuildingSubNo ?? 0;
+        cmd.Parameters.Add("@UndergroundYn", SqlDbType.Char, 1).Value = parsed.IsUnderground ? "1" : "0";
+        cmd.Parameters.Add("@SidoEng", SqlDbType.VarChar, 40).Value = (object?)parsed.Sido ?? DBNull.Value;
+        cmd.Parameters.Add("@SigunguEng", SqlDbType.VarChar, 40).Value = (object?)parsed.Sigungu ?? DBNull.Value;
 
         return await ExecuteAndBuildResultAsync(
             cmd,
@@ -247,9 +371,9 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
         if (!await reader.ReadAsync(cancellationToken))
         {
             issues.Add(new ValidationIssue(
-                "ADDRESS_NOT_FOUND",
+                ValidationIssueCode.ADDRESS_NOT_FOUND,
                 "Error",
-                "Matching road-name address was not found in TestDB."));
+                "Matching road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records)."));
 
             return new PreShipmentValidationResult(
                 IsShipReady: false,
@@ -279,7 +403,7 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
         if (await reader.ReadAsync(cancellationToken))
         {
             issues.Add(new ValidationIssue(
-                "AMBIGUOUS_MATCH",
+                ValidationIssueCode.AMBIGUOUS_MATCH,
                 "Error",
                 "Multiple addresses matched. Include Sido and Sigungu to disambiguate."));
 
@@ -332,15 +456,15 @@ public sealed partial class PreShipmentValidator : IPreShipmentValidator
             !string.Equals(normalizedSuppliedPostal, postalCode, StringComparison.Ordinal))
         {
             issues.Add(new ValidationIssue(
-                "POSTAL_CODE_MISMATCH",
+                ValidationIssueCode.POSTAL_CODE_MISMATCH,
                 "Warning",
-                $"Supplied postal code '{normalizedSuppliedPostal}' does not match canonical '{postalCode}'."));
+                $"Supplied postal code '{normalizedSuppliedPostal}' does not match canonical '{postalCode}'. Use normalizedPostalCode ('{postalCode}') for shipping."));
         }
 
         if (apartmentYn == "1" && string.IsNullOrWhiteSpace(extractedDetailAddress))
         {
             issues.Add(new ValidationIssue(
-                "MISSING_DETAIL_ADDRESS",
+                ValidationIssueCode.MISSING_DETAIL_ADDRESS,
                 "Warning",
                 "Apartment building detected without unit/floor detail address."));
         }

@@ -1,0 +1,1100 @@
+[
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Raw Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 종로구 세종대로 209"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "서울특별시 종로구 세종대로 209",
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "종로구",
+                                               "roadName":  "세종대로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  null,
+                                               "isEnglish":  false,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "서울특별시 종로구 세종대로 209, 03171"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Raw Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 강남구 역삼동 735-5"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "서울특별시 강남구 역삼동 735-5",
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "강남구",
+                                               "roadName":  "테헤란로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  134,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  "역삼동, 포스코타워 역삼",
+                                               "isEnglish":  false,
+                                               "postalCode":  "06235",
+                                               "fullAddress":  "서울특별시 강남구 테헤란로 134 (역삼동, 포스코타워 역삼), 06235"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Parsed Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "서울특별시",
+                                              "sigungu":  "강남구",
+                                              "roadName":  "테헤란로",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10층",
+                                              "referenceNote":  "강남파이낸스센터",
+                                              "isEnglish":  false,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "강남구",
+                                               "roadName":  "테헤란로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  152,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  "10층",
+                                               "referenceNote":  "강남파이낸스센터",
+                                               "isEnglish":  false,
+                                               "postalCode":  "06236",
+                                               "fullAddress":  "서울특별시 강남구 테헤란로 152, 10층 (강남파이낸스센터), 06236"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Parsed Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "서울특별시",
+                                                    "sigungu":  "종로구",
+                                                    "legalEmdName":  "세종로",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  "정부서울청사",
+                                                    "isEnglish":  false,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "종로구",
+                                               "roadName":  "세종대로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  "세종로, 정부서울청사",
+                                               "isEnglish":  false,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "서울특별시 종로구 세종대로 209 (세종로, 정부서울청사), 03171"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Raw Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea",
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "강남구",
+                                               "roadName":  "테헤란로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  152,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  "10층",
+                                               "referenceNote":  "강남파이낸스센터",
+                                               "isEnglish":  false,
+                                               "postalCode":  "06236",
+                                               "fullAddress":  "서울특별시 강남구 테헤란로 152, 10층 (강남파이낸스센터), 06236"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Raw Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "77-6 Sejongno, Jongno-gu, Seoul, 03171",
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "종로구",
+                                               "roadName":  "세종대로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  "정부서울청사",
+                                               "isEnglish":  false,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "서울특별시 종로구 세종대로 209 (정부서울청사), 03171"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Parsed Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "Seoul",
+                                              "sigungu":  "Gangnam-gu",
+                                              "roadName":  "Teheran-ro",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10F",
+                                              "referenceNote":  null,
+                                              "isEnglish":  true,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "강남구",
+                                               "roadName":  "테헤란로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  152,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  "10층",
+                                               "referenceNote":  "강남파이낸스센터",
+                                               "isEnglish":  false,
+                                               "postalCode":  "06236",
+                                               "fullAddress":  "서울특별시 강남구 테헤란로 152, 10층 (강남파이낸스센터), 06236"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean-standard",
+        "Name":  "From Parsed Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "Seoul",
+                                                    "sigungu":  "Jongno-gu",
+                                                    "legalEmdName":  "Sejongno",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  null,
+                                                    "isEnglish":  true,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "서울특별시",
+                                               "sigungu":  "종로구",
+                                               "roadName":  "세종대로",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  "정부서울청사",
+                                               "isEnglish":  false,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "서울특별시 종로구 세종대로 209 (정부서울청사), 03171"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Raw Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 종로구 세종대로 209"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "서울특별시 종로구 세종대로 209",
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Jongno-gu",
+                                               "roadName":  "Sejong-daero",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "209 Sejong-daero, Jongno-gu, Seoul 03171, Republic of Korea"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Raw Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 강남구 역삼동 735-5"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "서울특별시 강남구 역삼동 735-5",
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Gangnam-gu",
+                                               "roadName":  "Teheran-ro",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  134,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "06235",
+                                               "fullAddress":  "134 Teheran-ro, Gangnam-gu, Seoul 06235, Republic of Korea"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Parsed Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "서울특별시",
+                                              "sigungu":  "강남구",
+                                              "roadName":  "테헤란로",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10층",
+                                              "referenceNote":  "강남파이낸스센터",
+                                              "isEnglish":  false,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Gangnam-gu",
+                                               "roadName":  "Teheran-ro",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  152,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  "10F",
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "06236",
+                                               "fullAddress":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Parsed Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "서울특별시",
+                                                    "sigungu":  "종로구",
+                                                    "legalEmdName":  "세종로",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  "정부서울청사",
+                                                    "isEnglish":  false,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Jongno-gu",
+                                               "roadName":  "Sejong-daero",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "209 Sejong-daero, Jongno-gu, Seoul 03171, Republic of Korea"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Raw Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea",
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Gangnam-gu",
+                                               "roadName":  "Teheran-ro",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  152,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  "10F",
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "06236",
+                                               "fullAddress":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul, 06236"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Raw Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  "77-6 Sejongno, Jongno-gu, Seoul, 03171",
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Jongno-gu",
+                                               "roadName":  "Sejong-daero",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "209 Sejong-daero, Jongno-gu, Seoul, 03171"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Parsed Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "Seoul",
+                                              "sigungu":  "Gangnam-gu",
+                                              "roadName":  "Teheran-ro",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10F",
+                                              "referenceNote":  null,
+                                              "isEnglish":  true,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Gangnam-gu",
+                                               "roadName":  "Teheran-ro",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  152,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  "10F",
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "06236",
+                                               "fullAddress":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english-standard",
+        "Name":  "From Parsed Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-road-name/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "Seoul",
+                                                    "sigungu":  "Jongno-gu",
+                                                    "legalEmdName":  "Sejongno",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  null,
+                                                    "isEnglish":  true,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "parsedAddress":  {
+                                               "rawInput":  null,
+                                               "sido":  "Seoul",
+                                               "sigungu":  "Jongno-gu",
+                                               "roadName":  "Sejong-daero",
+                                               "isUnderground":  false,
+                                               "buildingMainNo":  209,
+                                               "buildingSubNo":  null,
+                                               "detailAddress":  null,
+                                               "referenceNote":  null,
+                                               "isEnglish":  true,
+                                               "postalCode":  "03171",
+                                               "fullAddress":  "209 Sejong-daero, Jongno-gu, Seoul, 03171"
+                                           }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Raw Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 종로구 세종대로 209"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "서울특별시 종로구 세종대로 209",
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "종로구",
+                                                      "legalEmdName":  "세종로",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  "정부서울청사",
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "서울특별시 종로구 세종로 77-6 (정부서울청사), 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Raw Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 강남구 역삼동 735-5"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "서울특별시 강남구 역삼동 735-5",
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "강남구",
+                                                      "legalEmdName":  "역삼동",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  735,
+                                                      "jibunSubNo":  5,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "06235",
+                                                      "fullAddress":  "서울특별시 강남구 역삼동 735-5, 06235"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Parsed Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "서울특별시",
+                                              "sigungu":  "강남구",
+                                              "roadName":  "테헤란로",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10층",
+                                              "referenceNote":  "강남파이낸스센터",
+                                              "isEnglish":  false,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "",
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "강남구",
+                                                      "legalEmdName":  "역삼동",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  737,
+                                                      "jibunSubNo":  null,
+                                                      "detailAddress":  "10층",
+                                                      "referenceNote":  "강남파이낸스센터",
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "06236",
+                                                      "fullAddress":  "서울특별시 강남구 역삼동 737, 10층 (강남파이낸스센터), 06236"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Parsed Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "서울특별시",
+                                                    "sigungu":  "종로구",
+                                                    "legalEmdName":  "세종로",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  "정부서울청사",
+                                                    "isEnglish":  false,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  null,
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "종로구",
+                                                      "legalEmdName":  "세종로",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  "정부서울청사",
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "서울특별시 종로구 세종로 77-6 (정부서울청사), 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Raw Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea",
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "강남구",
+                                                      "legalEmdName":  "역삼동",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  737,
+                                                      "jibunSubNo":  null,
+                                                      "detailAddress":  "10층",
+                                                      "referenceNote":  "강남파이낸스센터",
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "06236",
+                                                      "fullAddress":  "서울특별시 강남구 역삼동 737, 10층 (강남파이낸스센터), 06236"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Raw Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "77-6 Sejongno, Jongno-gu, Seoul, 03171",
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "종로구",
+                                                      "legalEmdName":  "세종로",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  "정부서울청사",
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "서울특별시 종로구 세종로 77-6 (정부서울청사), 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Parsed Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "Seoul",
+                                              "sigungu":  "Gangnam-gu",
+                                              "roadName":  "Teheran-ro",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10F",
+                                              "referenceNote":  null,
+                                              "isEnglish":  true,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "",
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "강남구",
+                                                      "legalEmdName":  "역삼동",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  737,
+                                                      "jibunSubNo":  null,
+                                                      "detailAddress":  "10층",
+                                                      "referenceNote":  "강남파이낸스센터",
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "06236",
+                                                      "fullAddress":  "서울특별시 강남구 역삼동 737, 10층 (강남파이낸스센터), 06236"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to korean legacy",
+        "Name":  "From Parsed Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/kor",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "Seoul",
+                                                    "sigungu":  "Jongno-gu",
+                                                    "legalEmdName":  "Sejongno",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  null,
+                                                    "isEnglish":  true,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "",
+                                                      "sido":  "서울특별시",
+                                                      "sigungu":  "종로구",
+                                                      "legalEmdName":  "세종로",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  "정부서울청사",
+                                                      "isEnglish":  false,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "서울특별시 종로구 세종로 77-6 (정부서울청사), 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Raw Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 종로구 세종대로 209"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "서울특별시 종로구 세종대로 209",
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Jongno-gu",
+                                                      "legalEmdName":  "Sejongno",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Raw Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "서울특별시 강남구 역삼동 735-5"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "서울특별시 강남구 역삼동 735-5",
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Gangnam-gu",
+                                                      "legalEmdName":  "Yeoksam-dong",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  735,
+                                                      "jibunSubNo":  3,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "06235",
+                                                      "fullAddress":  "735-3 Yeoksam-dong, Gangnam-gu, Seoul, 06235"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Parsed Standard Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "서울특별시",
+                                              "sigungu":  "강남구",
+                                              "roadName":  "테헤란로",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10층",
+                                              "referenceNote":  "강남파이낸스센터",
+                                              "isEnglish":  false,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "",
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Gangnam-gu",
+                                                      "legalEmdName":  "Yeoksam-dong",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  737,
+                                                      "jibunSubNo":  null,
+                                                      "detailAddress":  "10F",
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "06236",
+                                                      "fullAddress":  "10F, 737 Yeoksam-dong, Gangnam-gu, Seoul, 06236"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Parsed Legacy Kor",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "서울특별시",
+                                                    "sigungu":  "종로구",
+                                                    "legalEmdName":  "세종로",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  "정부서울청사",
+                                                    "isEnglish":  false,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "",
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Jongno-gu",
+                                                      "legalEmdName":  "Sejongno",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Raw Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea",
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Gangnam-gu",
+                                                      "legalEmdName":  "Yeoksam-dong",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  737,
+                                                      "jibunSubNo":  null,
+                                                      "detailAddress":  "10F",
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "06236",
+                                                      "fullAddress":  "10F, 737 Yeoksam-dong, Gangnam-gu, Seoul, 06236"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Raw Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "rawAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "77-6 Sejongno, Jongno-gu, Seoul, 03171",
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Jongno-gu",
+                                                      "legalEmdName":  "Sejongno",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Parsed Standard Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "parsedAddress":  {
+                                              "sido":  "Seoul",
+                                              "sigungu":  "Gangnam-gu",
+                                              "roadName":  "Teheran-ro",
+                                              "isUnderground":  false,
+                                              "buildingMainNo":  152,
+                                              "buildingSubNo":  null,
+                                              "detailAddress":  "10F",
+                                              "referenceNote":  null,
+                                              "isEnglish":  true,
+                                              "postalCode":  "06236"
+                                          }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  "",
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Gangnam-gu",
+                                                      "legalEmdName":  "Yeoksam-dong",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  737,
+                                                      "jibunSubNo":  null,
+                                                      "detailAddress":  "10F",
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "06236",
+                                                      "fullAddress":  "10F, 737 Yeoksam-dong, Gangnam-gu, Seoul, 06236"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / to english legacy",
+        "Name":  "From Parsed Legacy Eng",
+        "Url":  "https://localhost:49635/api/Conversion/to-legacy-jibun/eng",
+        "StatusCode":  200,
+        "Request":  {
+                        "legacyParsedAddress":  {
+                                                    "sido":  "Seoul",
+                                                    "sigungu":  "Jongno-gu",
+                                                    "legalEmdName":  "Sejongno",
+                                                    "legalRiName":  null,
+                                                    "isMountain":  false,
+                                                    "jibunMainNo":  77,
+                                                    "jibunSubNo":  6,
+                                                    "detailAddress":  null,
+                                                    "referenceNote":  null,
+                                                    "isEnglish":  true,
+                                                    "postalCode":  "03171"
+                                                }
+                    },
+        "Response":  {
+                         "legacyParsedResponse":  {
+                                                      "rawInput":  null,
+                                                      "sido":  "Seoul",
+                                                      "sigungu":  "Jongno-gu",
+                                                      "legalEmdName":  "Sejongno",
+                                                      "legalRiName":  null,
+                                                      "isMountain":  false,
+                                                      "jibunMainNo":  77,
+                                                      "jibunSubNo":  6,
+                                                      "detailAddress":  null,
+                                                      "referenceNote":  null,
+                                                      "isEnglish":  true,
+                                                      "postalCode":  "03171",
+                                                      "fullAddress":  "77-6 Sejongno, Jongno-gu, Seoul, 03171"
+                                                  }
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / Validation",
+        "Name":  "Validate Kor",
+        "Url":  "https://localhost:49635/api/validation/validate",
+        "StatusCode":  200,
+        "Request":  {
+                        "address":  "서울특별시 강남구 테헤란로 152 21층",
+                        "postalCode":  "06236"
+                    },
+        "Response":  {
+                         "isShipReady":  true,
+                         "matchStatus":  "Exact",
+                         "suppliedPostalCode":  "06236",
+                         "normalizedPostalCode":  "06236",
+                         "extractedDetailAddress":  "21층",
+                         "canonical":  {
+                                           "buildingManagementNo":  "11680101312201000015200000",
+                                           "postalCode":  "06236",
+                                           "sido":  "서울특별시",
+                                           "sigungu":  "강남구",
+                                           "roadName":  "테헤란로",
+                                           "buildingMainNo":  152,
+                                           "buildingSubNo":  0,
+                                           "buildingName":  "강남파이낸스센터",
+                                           "roadAddressKo":  "서울특별시 강남구 테헤란로 152",
+                                           "roadAddressEn":  "152 Teheran-ro, Gangnam-gu, Seoul 06236"
+                                       },
+                         "issues":  [
+
+                                    ]
+                     },
+        "Error":  null
+    },
+    {
+        "Folder":  "KorAddress / Validation",
+        "Name":  "Validate Eng",
+        "Url":  "https://localhost:49635/api/validation/validate",
+        "StatusCode":  200,
+        "Request":  {
+                        "address":  "10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea",
+                        "postalCode":  "06236"
+                    },
+        "Response":  {
+                         "isShipReady":  true,
+                         "matchStatus":  "Exact",
+                         "suppliedPostalCode":  "06236",
+                         "normalizedPostalCode":  "06236",
+                         "extractedDetailAddress":  "10F",
+                         "canonical":  {
+                                           "buildingManagementNo":  "11680101312201000015200000",
+                                           "postalCode":  "06236",
+                                           "sido":  "Seoul",
+                                           "sigungu":  "Gangnam-gu",
+                                           "roadName":  "Teheran-ro",
+                                           "buildingMainNo":  152,
+                                           "buildingSubNo":  0,
+                                           "buildingName":  "강남파이낸스센터",
+                                           "roadAddressKo":  "서울특별시 강남구 테헤란로 152",
+                                           "roadAddressEn":  "152 Teheran-ro, Gangnam-gu, Seoul 06236"
+                                       },
+                         "issues":  [
+
+                                    ]
+                     },
+        "Error":  null
+    }
+]

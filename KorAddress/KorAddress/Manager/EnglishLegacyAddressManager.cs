@@ -1,3 +1,4 @@
+using System.Data;
 using System.Text.RegularExpressions;
 using AddressForKoreaAPI.Helper;
 using AddressForKoreaAPI.Model;
@@ -8,7 +9,7 @@ namespace AddressForKoreaAPI.Manager;
 public sealed partial class EnglishLegacyAddressManager(IConfiguration? configuration = null) : IEnglishLegacyAddressManager
 {
     private readonly string _connectionString =
-        configuration?.GetConnectionString("TestDB")
+        configuration?.GetConnectionString("KorAddressDB")
         ?? Utils.DefaultConnectionString;
     private static readonly Dictionary<string, string> SidoAliases = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -158,7 +159,7 @@ public sealed partial class EnglishLegacyAddressManager(IConfiguration? configur
             }
             else if (afterJibun.Count >= 2)
             {
-                sigunguEng = afterJibun[0];
+                sigunguEng = string.Join(", ", afterJibun.Take(afterJibun.Count - 1));
                 sidoEng = SidoAliases.TryGetValue(afterJibun[^1], out var canonicalSido)
                     ? canonicalSido
                     : afterJibun[^1];
@@ -169,17 +170,14 @@ public sealed partial class EnglishLegacyAddressManager(IConfiguration? configur
             ? null
             : $"{(isMountain ? "San " : string.Empty)}{mainNo}{(subNo is null ? string.Empty : $"-{subNo}")}";
 
-        var streetJibun = string.Join(' ', new[] { jibunNumber, legalRiName, legalEmdName }
-            .Where(part => !string.IsNullOrWhiteSpace(part)));
-
-        var fullAddress = string.Join(", ", new[]
-        {
+        var fullAddress = BuildFullAddress(
             detailAddress,
-            streetJibun,
+            jibunNumber,
+            legalRiName,
+            legalEmdName,
             sigunguEng,
             sidoEng,
-            embeddedPostal
-        }.Where(part => !string.IsNullOrWhiteSpace(part)));
+            embeddedPostal);
 
         return new LegacyParsedAddress(
             RawInput: rawAddress ?? string.Empty,
@@ -220,19 +218,20 @@ public sealed partial class EnglishLegacyAddressManager(IConfiguration? configur
               AND BuildingSubNo = @BuildingSubNo
               AND UndergroundYn = @UndergroundYn
               AND (@Sido IS NULL OR SidoNameEng = @Sido)
-              AND (@Sigungu IS NULL OR SigunguNameEng = @Sigungu);
+              AND (@Sigungu IS NULL OR SigunguNameEng = @Sigungu)
+            OPTION (RECOMPILE);
             """;
 
         using var conn = new SqlConnection(_connectionString);
         conn.Open();
 
         using var cmd = new SqlCommand(sql, conn);
-        cmd.Parameters.AddWithValue("@RoadName", newParsed.RoadName);
-        cmd.Parameters.AddWithValue("@BuildingMainNo", newParsed.BuildingMainNo.Value);
-        cmd.Parameters.AddWithValue("@BuildingSubNo", newParsed.BuildingSubNo ?? 0);
-        cmd.Parameters.AddWithValue("@UndergroundYn", newParsed.IsUnderground ? "1" : "0");
-        cmd.Parameters.AddWithValue("@Sido", (object?)newParsed.Sido ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@Sigungu", (object?)newParsed.Sigungu ?? DBNull.Value);
+        cmd.Parameters.Add("@RoadName", SqlDbType.VarChar, 80).Value = newParsed.RoadName;
+        cmd.Parameters.Add("@BuildingMainNo", SqlDbType.Int).Value = newParsed.BuildingMainNo.Value;
+        cmd.Parameters.Add("@BuildingSubNo", SqlDbType.Int).Value = newParsed.BuildingSubNo ?? 0;
+        cmd.Parameters.Add("@UndergroundYn", SqlDbType.Char, 1).Value = newParsed.IsUnderground ? "1" : "0";
+        cmd.Parameters.Add("@Sido", SqlDbType.VarChar, 40).Value = (object?)newParsed.Sido ?? DBNull.Value;
+        cmd.Parameters.Add("@Sigungu", SqlDbType.VarChar, 40).Value = (object?)newParsed.Sigungu ?? DBNull.Value;
 
         using var reader = cmd.ExecuteReader();
         if (!reader.Read())
@@ -250,17 +249,15 @@ public sealed partial class EnglishLegacyAddressManager(IConfiguration? configur
         var postalCode = reader.IsDBNull(7) ? newParsed.PostalCode : reader.GetString(7).Trim();
 
         var jibunNumber = $"{(isMountain ? "San " : string.Empty)}{mainNo}{(subNo > 0 ? $"-{subNo}" : string.Empty)}";
-        var streetJibun = string.Join(' ', new[] { jibunNumber, riEng, emdEng }
-            .Where(part => !string.IsNullOrWhiteSpace(part)));
 
-        var fullAddress = string.Join(", ", new[]
-        {
+        var fullAddress = BuildFullAddress(
             newParsed.DetailAddress,
-            streetJibun,
+            jibunNumber,
+            riEng,
+            emdEng,
             sigunguEng,
             sidoEng,
-            postalCode
-        }.Where(part => !string.IsNullOrWhiteSpace(part)));
+            postalCode);
 
         return new LegacyParsedAddress(
             RawInput: newParsed.RawInput ?? string.Empty,
@@ -281,6 +278,33 @@ public sealed partial class EnglishLegacyAddressManager(IConfiguration? configur
     #endregion
 
     #region Private Method
+
+    private static string BuildFullAddress(
+        string? detailAddress,
+        string? jibunNumber,
+        string? legalRiName,
+        string? legalEmdName,
+        string? sigunguEng,
+        string? sidoEng,
+        string? postalCode)
+    {
+        var streetJibun = string.Join(' ', new[] { jibunNumber, legalRiName, legalEmdName }
+            .Where(part => !string.IsNullOrWhiteSpace(part)));
+
+        var line1 = string.IsNullOrWhiteSpace(detailAddress)
+            ? streetJibun
+            : (string.IsNullOrWhiteSpace(streetJibun) ? detailAddress : $"{detailAddress}, {streetJibun}");
+
+        var region = string.Join(", ", new[] { sigunguEng, sidoEng }
+            .Where(part => !string.IsNullOrWhiteSpace(part)));
+
+        var line2 = string.IsNullOrWhiteSpace(postalCode)
+            ? region
+            : (string.IsNullOrWhiteSpace(region) ? postalCode : $"{region} {postalCode}");
+
+        return string.Join(", ", new[] { line1, line2, "Republic of Korea" }
+            .Where(part => !string.IsNullOrWhiteSpace(part)));
+    }
 
     [GeneratedRegex(@"(?:,\s*|\s+)(?:Republic of Korea|South Korea|Korea)\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private static partial Regex TrailingCountryRegex();

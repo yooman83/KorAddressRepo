@@ -1,3 +1,4 @@
+using System.Data;
 using System.Text.RegularExpressions;
 using AddressForKoreaAPI.Helper;
 using AddressForKoreaAPI.Model;
@@ -8,7 +9,7 @@ namespace AddressForKoreaAPI.Manager;
 public sealed partial class EnglishStandardAddressManager(IConfiguration? configuration = null) : IEnglishStandardAddressManager
 {
     private readonly string _connectionString =
-        configuration?.GetConnectionString("TestDB")
+        configuration?.GetConnectionString("KorAddressDB")
         ?? Utils.DefaultConnectionString;
     private static readonly Dictionary<string, string> SidoAliases = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -138,7 +139,7 @@ public sealed partial class EnglishStandardAddressManager(IConfiguration? config
             }
             else if (afterStreet.Count >= 2)
             {
-                sigunguEng = afterStreet[0];
+                sigunguEng = string.Join(", ", afterStreet.Take(afterStreet.Count - 1));
                 sidoEng = SidoAliases.TryGetValue(afterStreet[^1], out var canonicalSido)
                     ? canonicalSido
                     : afterStreet[^1];
@@ -194,20 +195,21 @@ public sealed partial class EnglishStandardAddressManager(IConfiguration? config
               AND (@Sido IS NULL OR SidoNameEng = @Sido)
               AND (@Sigungu IS NULL OR SigunguNameEng = @Sigungu)
               AND (@LegalRiName IS NULL OR LegalRiNameEng = @LegalRiName)
-            ORDER BY RepJibunYn DESC;
+            ORDER BY RepJibunYn DESC
+            OPTION (RECOMPILE);
             """;
 
         using var conn = new SqlConnection(_connectionString);
         conn.Open();
 
         using var cmd = new SqlCommand(sql, conn);
-        cmd.Parameters.AddWithValue("@LegalEmdName", oldParsed.LegalEmdName);
-        cmd.Parameters.AddWithValue("@MountainYn", oldParsed.IsMountain ? "1" : "0");
-        cmd.Parameters.AddWithValue("@JibunMainNo", oldParsed.JibunMainNo.Value);
-        cmd.Parameters.AddWithValue("@JibunSubNo", oldParsed.JibunSubNo ?? 0);
-        cmd.Parameters.AddWithValue("@Sido", (object?)oldParsed.Sido ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@Sigungu", (object?)oldParsed.Sigungu ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("@LegalRiName", (object?)oldParsed.LegalRiName ?? DBNull.Value);
+        cmd.Parameters.Add("@LegalEmdName", SqlDbType.VarChar, 40).Value = oldParsed.LegalEmdName;
+        cmd.Parameters.Add("@MountainYn", SqlDbType.Char, 1).Value = oldParsed.IsMountain ? "1" : "0";
+        cmd.Parameters.Add("@JibunMainNo", SqlDbType.Int).Value = oldParsed.JibunMainNo.Value;
+        cmd.Parameters.Add("@JibunSubNo", SqlDbType.Int).Value = oldParsed.JibunSubNo ?? 0;
+        cmd.Parameters.Add("@Sido", SqlDbType.VarChar, 40).Value = (object?)oldParsed.Sido ?? DBNull.Value;
+        cmd.Parameters.Add("@Sigungu", SqlDbType.VarChar, 40).Value = (object?)oldParsed.Sigungu ?? DBNull.Value;
+        cmd.Parameters.Add("@LegalRiName", SqlDbType.VarChar, 40).Value = (object?)oldParsed.LegalRiName ?? DBNull.Value;
 
         using var reader = cmd.ExecuteReader();
         if (!reader.Read())

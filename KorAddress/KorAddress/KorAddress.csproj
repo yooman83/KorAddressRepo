@@ -6,6 +6,7 @@
     <RootNamespace>AddressForKoreaAPI</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>ec8e8e0e-7fa6-46c8-b646-417c25a4342e</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

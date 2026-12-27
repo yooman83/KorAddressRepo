@@ -1,0 +1,1399 @@
+{
+    "info":  {
+                 "_postman_id":  "0d497ff0-d508-45c3-b025-35e76ed35e48",
+                 "name":  "KorAddress API",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "_exporter_id":  "51040663",
+                 "_collection_link":  "https://stevesungtaeyoo-6447301.postman.co/workspace/5b25634d-b89f-4a60-8345-ce9dbd76be7b/collection/51040663-0d497ff0-d508-45c3-b025-35e76ed35e48?action=share\u0026source=collection_link\u0026creator=51040663"
+             },
+    "item":  [
+                 {
+                     "name":  "KorAddress",
+                     "item":  [
+                                  {
+                                      "name":  "to korean-standard",
+                                      "item":  [
+                                                   {
+                                                       "name":  "From Raw Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "to english-standard",
+                                      "item":  [
+                                                   {
+                                                       "name":  "From Raw Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "to korean legacy",
+                                      "item":  [
+                                                   {
+                                                       "name":  "From Raw Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "to english legacy",
+                                      "item":  [
+                                                   {
+                                                       "name":  "From Raw Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 종로구 세종대로 209\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울특별시 강남구 역삼동 735-5\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"강남구\",\n    \"roadName\": \"테헤란로\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10층\",\n    \"referenceNote\": \"강남파이낸스센터\",\n    \"isEnglish\": false,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"서울특별시\",\n    \"sigungu\": \"종로구\",\n    \"legalEmdName\": \"세종로\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": \"정부서울청사\",\n    \"isEnglish\": false,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"77-6 Sejongno, Jongno-gu, Seoul, 03171\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Standard Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"parsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Gangnam-gu\",\n    \"roadName\": \"Teheran-ro\",\n    \"isUnderground\": false,\n    \"buildingMainNo\": 152,\n    \"buildingSubNo\": null,\n    \"detailAddress\": \"10F\",\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"06236\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Parsed Legacy Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"legacyParsedAddress\": {\n    \"sido\": \"Seoul\",\n    \"sigungu\": \"Jongno-gu\",\n    \"legalEmdName\": \"Sejongno\",\n    \"legalRiName\": null,\n    \"isMountain\": false,\n    \"jibunMainNo\": 77,\n    \"jibunSubNo\": 6,\n    \"detailAddress\": null,\n    \"referenceNote\": null,\n    \"isEnglish\": true,\n    \"postalCode\": \"03171\"\n  }\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-legacy-jibun/eng",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-legacy-jibun",
+                                                                                                "eng"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "Validation",
+                                      "item":  [
+                                                   {
+                                                       "name":  "Validate Kor",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"address\": \"서울특별시 강남구 테헤란로 152 21층\",\n  \"postalCode\": \"06236\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/validation/validate",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "validation",
+                                                                                                "validate"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "Validate Kor Copy",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"address\": \"서울시 은평구 불광동 346-129\",\n  \"postalCode\": \"03352\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/validation/validate",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "validation",
+                                                                                                "validate"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "Validate Kor Copy 2",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"address\": \"서울특별시 은평구 연서로34가길 6-7 (불광동)\",\n  \"postalCode\": \"03352\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/validation/validate",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "validation",
+                                                                                                "validate"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "Validate Eng",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"address\": \"10F, 152 Teheran-ro, Gangnam-gu, Seoul 06236, Republic of Korea\",\n  \"postalCode\": \"06236\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/validation/validate",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "validation",
+                                                                                                "validate"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  },
+                                  {
+                                      "name":  "Etc",
+                                      "item":  [
+                                                   {
+                                                       "name":  "From Raw Legacy Kor Copy",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울시 은평구 불광동 346-129\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor Copy 2",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"대구시 남구 봉덕동 617-1\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "https://koraddressapi-ahhvgdhhcvd5eefc.centralus-01.azurewebsites.net/api/Conversion/to-road-name/kor",
+                                                                                   "protocol":  "https",
+                                                                                   "host":  [
+                                                                                                "koraddressapi-ahhvgdhhcvd5eefc",
+                                                                                                "centralus-01",
+                                                                                                "azurewebsites",
+                                                                                                "net"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor Copy 2",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울시 은평구 불광3동 346-129\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor Copy 3",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울시 서대문구 홍은동 9-155\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   },
+                                                   {
+                                                       "name":  "From Raw Legacy Kor Copy 4",
+                                                       "request":  {
+                                                                       "method":  "POST",
+                                                                       "header":  [
+
+                                                                                  ],
+                                                                       "body":  {
+                                                                                    "mode":  "raw",
+                                                                                    "raw":  "{\n  \"rawAddress\": \"서울시 송파구 방이동 124-10\"\n}",
+                                                                                    "options":  {
+                                                                                                    "raw":  {
+                                                                                                                "language":  "json"
+                                                                                                            }
+                                                                                                }
+                                                                                },
+                                                                       "url":  {
+                                                                                   "raw":  "{{baseUrl}}/api/Conversion/to-road-name/kor",
+                                                                                   "host":  [
+                                                                                                "{{baseUrl}}"
+                                                                                            ],
+                                                                                   "path":  [
+                                                                                                "api",
+                                                                                                "Conversion",
+                                                                                                "to-road-name",
+                                                                                                "kor"
+                                                                                            ]
+                                                                               }
+                                                                   },
+                                                       "response":  [
+
+                                                                    ]
+                                                   }
+                                               ]
+                                  }
+                              ]
+                 }
+             ]
+}

@@ -8,7 +8,7 @@ namespace AddressForKoreaAPI.Manager;
 public sealed partial class KoreanLegacyAddressManager(IConfiguration? configuration = null) : IKoreanLegacyAddressManager
 {
     private readonly string _connectionString =
-        configuration?.GetConnectionString("TestDB")
+        configuration?.GetConnectionString("KorAddressDB")
         ?? Utils.DefaultConnectionString;
     private static readonly Dictionary<string, string> SidoAliases = new(StringComparer.OrdinalIgnoreCase)
     {
