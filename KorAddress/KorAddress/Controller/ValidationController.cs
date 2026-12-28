@@ -41,6 +41,10 @@ public sealed class ValidationController(IPreShipmentValidator validator) : Cont
 
             return Ok(result);
         }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { error = ex.Message });
+        }
         catch (Exception ex)
         {
             var errorMessage = string.IsNullOrWhiteSpace(ex.Message)

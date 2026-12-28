@@ -32,7 +32,7 @@ public sealed partial class ConversionBusinessService(
             if (request!.LegacyParsedAddress is not null)
             {
                 parsed = koreanStandardAddressManager.ConvertToStandard(request.LegacyParsedAddress)
-                    ?? throw new InvalidOperationException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
             else if (request.RawAddress is not null)
             {
@@ -40,7 +40,7 @@ public sealed partial class ConversionBusinessService(
                 {
                     var korLegacy = koreanLegacyAddressManager.Parse(request.RawAddress);
                     parsed = koreanStandardAddressManager.ConvertToStandard(korLegacy)
-                        ?? throw new InvalidOperationException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 }
                 else
                 {
@@ -77,7 +77,7 @@ public sealed partial class ConversionBusinessService(
             if (request!.LegacyParsedAddress is not null)
             {
                 engParsed = englishStandardAddressManager.ConvertToStandard(request.LegacyParsedAddress)
-                    ?? throw new InvalidOperationException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
             else if (request.RawAddress is not null)
             {
@@ -85,7 +85,7 @@ public sealed partial class ConversionBusinessService(
                 {
                     var engLegacy = englishLegacyAddressManager.Parse(request.RawAddress);
                     engParsed = englishStandardAddressManager.ConvertToStandard(engLegacy)
-                        ?? throw new InvalidOperationException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 }
                 else
                 {
@@ -112,7 +112,7 @@ public sealed partial class ConversionBusinessService(
             if (request!.LegacyParsedAddress is not null)
             {
                 parsed = englishStandardAddressManager.ConvertToStandard(request.LegacyParsedAddress)
-                    ?? throw new InvalidOperationException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
             else if (request.RawAddress is not null)
             {
@@ -120,7 +120,7 @@ public sealed partial class ConversionBusinessService(
                 {
                     var engLegacy = englishLegacyAddressManager.Parse(request.RawAddress);
                     parsed = englishStandardAddressManager.ConvertToStandard(engLegacy)
-                        ?? throw new InvalidOperationException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 }
                 else
                 {
@@ -157,7 +157,7 @@ public sealed partial class ConversionBusinessService(
             if (request!.LegacyParsedAddress is not null)
             {
                 korParsed = koreanStandardAddressManager.ConvertToStandard(request.LegacyParsedAddress)
-                    ?? throw new InvalidOperationException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
             else if (request.RawAddress is not null)
             {
@@ -165,7 +165,7 @@ public sealed partial class ConversionBusinessService(
                 {
                     var korLegacy = koreanLegacyAddressManager.Parse(request.RawAddress);
                     korParsed = koreanStandardAddressManager.ConvertToStandard(korLegacy)
-                        ?? throw new InvalidOperationException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 }
                 else
                 {
@@ -196,10 +196,10 @@ public sealed partial class ConversionBusinessService(
             else
             {
                 var engStandard = englishStandardAddressManager.ConvertToStandard(request.LegacyParsedAddress)
-                    ?? throw new InvalidOperationException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 var korStandard = ConvertEnglishToKoreanParsed(engStandard);
                 legacy = koreanLegacyAddressManager.ConvertToLegacy(korStandard)
-                    ?? throw new InvalidOperationException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
         }
         else if (request.ParsedAddress is not null)
@@ -209,7 +209,7 @@ public sealed partial class ConversionBusinessService(
                 : ConvertEnglishToKoreanParsed(request.ParsedAddress);
 
             legacy = koreanLegacyAddressManager.ConvertToLegacy(korStandard)
-                ?? throw new InvalidOperationException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                ?? throw new KeyNotFoundException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
         }
         else
         {
@@ -238,10 +238,10 @@ public sealed partial class ConversionBusinessService(
                 {
                     var engLegacy = englishLegacyAddressManager.Parse(rawAddress);
                     var engStandard = englishStandardAddressManager.ConvertToStandard(engLegacy)
-                        ?? throw new InvalidOperationException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                     var korStandard = ConvertEnglishToKoreanParsed(engStandard);
                     legacy = koreanLegacyAddressManager.ConvertToLegacy(korStandard)
-                        ?? throw new InvalidOperationException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 }
             }
             else
@@ -251,7 +251,7 @@ public sealed partial class ConversionBusinessService(
                     : ConvertEnglishToKoreanParsed(englishStandardAddressManager.Parse(rawAddress));
 
                 legacy = koreanLegacyAddressManager.ConvertToLegacy(korStandard)
-                    ?? throw new InvalidOperationException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching Korean jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
         }
 
@@ -292,10 +292,10 @@ public sealed partial class ConversionBusinessService(
             else
             {
                 var korStandard = koreanStandardAddressManager.ConvertToStandard(request.LegacyParsedAddress)
-                    ?? throw new InvalidOperationException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 var engStandard = ConvertKoreanToEnglishParsed(korStandard);
                 legacy = englishLegacyAddressManager.ConvertToLegacy(engStandard)
-                    ?? throw new InvalidOperationException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
         }
         else if (request.ParsedAddress is not null)
@@ -305,7 +305,7 @@ public sealed partial class ConversionBusinessService(
                 : ConvertKoreanToEnglishParsed(request.ParsedAddress);
 
             legacy = englishLegacyAddressManager.ConvertToLegacy(engStandard)
-                ?? throw new InvalidOperationException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                ?? throw new KeyNotFoundException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
         }
         else
         {
@@ -334,10 +334,10 @@ public sealed partial class ConversionBusinessService(
                 {
                     var korLegacy = koreanLegacyAddressManager.Parse(rawAddress);
                     var korStandard = koreanStandardAddressManager.ConvertToStandard(korLegacy)
-                        ?? throw new InvalidOperationException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                     var engStandard = ConvertKoreanToEnglishParsed(korStandard);
                     legacy = englishLegacyAddressManager.ConvertToLegacy(engStandard)
-                        ?? throw new InvalidOperationException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                        ?? throw new KeyNotFoundException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
                 }
             }
             else
@@ -347,7 +347,7 @@ public sealed partial class ConversionBusinessService(
                     : ConvertKoreanToEnglishParsed(koreanStandardAddressManager.Parse(rawAddress));
 
                 legacy = englishLegacyAddressManager.ConvertToLegacy(engStandard)
-                    ?? throw new InvalidOperationException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+                    ?? throw new KeyNotFoundException("Matching English jibun address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
             }
         }
 
@@ -554,7 +554,7 @@ public sealed partial class ConversionBusinessService(
         using var reader = cmd.ExecuteReader();
         if (!reader.Read())
         {
-            throw new InvalidOperationException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+            throw new KeyNotFoundException("Matching English road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
         }
 
         var sidoEng = reader.IsDBNull(0) ? null : reader.GetString(0).Trim();
@@ -627,7 +627,7 @@ public sealed partial class ConversionBusinessService(
         using var reader = cmd.ExecuteReader();
         if (!reader.Read())
         {
-            throw new InvalidOperationException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
+            throw new KeyNotFoundException("Matching Korean road-name address was not found in the official South Korea address dataset (2026-11, 4,468,421 road-name records).");
         }
 
         var sido = reader.IsDBNull(0) ? null : reader.GetString(0).Trim();
